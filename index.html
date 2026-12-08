@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ClassPlay | مسابقه</title>
+<style>
+:root{--ink:#252047;--muted:#77738e;--purple:#7354c8;--pink:#ef6c9b;--teal:#29b8ad;--gold:#f3c75b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh;
+background:radial-gradient(circle at 8% 4%,#f9dce9 0,transparent 30%),radial-gradient(circle at 94% 12%,#d7f5ef 0,transparent 32%),linear-gradient(135deg,#f8f5ff,#fff9ec);
+padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:560px;margin:0 auto;padding:12px 14px 30px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.logo{font-weight:bold;font-size:20px;color:#4f3b99}
+.iconbtn{border:0;background:#fff;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;box-shadow:0 2px 8px #4a3b8b1f}
+.card{background:#ffffffe6;border-radius:24px;padding:22px 18px;box-shadow:0 8px 26px #493b8b14;text-align:center}
+.card h1{margin:0 0 8px;font-size:22px}.card p{margin:8px 0;line-height:2;color:#55507a}
+.field{display:flex;flex-direction:column;gap:7px;text-align:right;margin:14px 0}
+.field label{font-weight:bold;font-size:14px}
+.field input{font:inherit;font-size:20px;padding:14px;border:2px solid #e4def2;border-radius:16px;background:#fff;color:var(--ink);width:100%;text-align:center}
+.field input:focus{outline:none;border-color:var(--purple)}
+#code{letter-spacing:6px;direction:ltr}
+.btn{border:0;border-radius:18px;padding:15px 22px;font:inherit;font-size:18px;font-weight:bold;cursor:pointer;background:linear-gradient(120deg,#7354c8,#9b7ae6);color:#fff;width:100%;box-shadow:0 6px 16px #7354c84d}
+.btn:disabled{opacity:.6}
+.btn.light{background:#f0ebfb;color:#59449c;box-shadow:none;font-size:15px;padding:11px 16px;width:auto}
+.msg{border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.9;margin:10px 0;background:#ffe5eb;color:#a52c50}
+.big{font-size:56px;margin:4px 0}
+.score{font-size:46px;font-weight:bold;color:var(--purple);margin:6px 0}
+.dots span{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px;background:var(--purple);animation:dots 1.2s infinite ease-in-out}
+.dots span:nth-child(2){animation-delay:.2s;background:var(--pink)}.dots span:nth-child(3){animation-delay:.4s;background:var(--teal)}
+@keyframes dots{0%,80%,100%{transform:scale(.6);opacity:.5}40%{transform:scale(1.2);opacity:1}}
+#net{position:fixed;inset:0;background:#252047a8;display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+#net .card{max-width:340px}
+.link{background:none;border:0;color:#59449c;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<main id="app">
+<header class="bar"><span class="logo">🎈 ClassPlay</span><button class="iconbtn" id="soundBtn" type="button" aria-label="روشن یا خاموش کردن صدا">🔊</button></header>
+
+<section id="s-loading" class="card"><div class="big">🎈</div><p>یه لحظه صبر کن...</p><div class="dots"><span></span><span></span><span></span></div></section>
+
+<section id="s-error" class="card" hidden><div class="big">😕</div><h1>مشکلی پیش آمد</h1><p id="errText"></p><button class="btn" id="errRetry" type="button">دوباره امتحان کن</button></section>
+
+<section id="s-join" class="card" hidden>
+  <div class="big">🎮</div><h1>به مسابقه خوش اومدی!</h1>
+  <p>کد مسابقه و اسمت را بنویس.</p>
+  <div class="field"><label for="code">کد مسابقه</label><input id="code" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="۱۲۳۴۵۶"></div>
+  <div class="field"><label for="name">اسم تو</label><input id="name" autocomplete="off" maxlength="30" placeholder="مثلاً: سارا احمدی"></div>
+  <div class="msg" id="joinMsg" hidden></div>
+  <button class="btn" id="joinBtn" type="button">ورود به مسابقه</button>
+</section>
+
+<section id="s-lobby" class="card" hidden>
+  <div class="big">⏳</div><h1 id="lobbyHello"></h1>
+  <p id="lobbyTitle" style="font-weight:bold"></p>
+  <p>منتظر باش تا معلم مسابقه را شروع کند. این صفحه خودش شروع می‌شود؛ نیازی به کاری نیست.</p>
+  <div class="dots"><span></span><span></span><span></span></div>
+  <button class="link" id="wrongName" type="button">اسمم را اشتباه نوشتم</button>
+</section>
+
+<section id="s-play" hidden><div id="stage"></div></section>
+
+<section id="s-done" class="card" hidden>
+  <div class="big" id="doneEmoji">🏆</div><h1 id="doneTitle"></h1>
+  <div>امتیاز تو</div><div class="score" id="doneScore">۰</div>
+  <p id="doneDetail"></p>
+</section>
+</main>
+
+<div id="net" hidden><div class="card"><div class="big">📶</div><h1>اینترنت قطع شد</h1><p>جوابت ذخیره نشد. وقتی اینترنت وصل شد، دکمه را بزن.</p><button class="btn" id="netRetry" type="button">دوباره تلاش کن</button></div></div>
+
+<script>
+/* ClassPlay Core v1.0 — هسته‌ی کلاینت
+ * مسئولیت‌ها: ثبت بازی‌ها، ارتباط با توابع امن Supabase، ذخیره‌ی کلید شخصی، صدا،
+ * تایمر و موتور اجرای سؤال‌ها. هیچ ظاهر بازی‌ای اینجا نیست.
+ * قانون: امتیاز، تلاش‌ها و پاسخ صحیح فقط در سرور تعیین می‌شوند؛ این فایل فقط نتیجه را به بازی می‌دهد.
+ */
+(function (root) {
+  'use strict';
+  var CP = root.ClassPlay = root.ClassPlay || {};
+  CP.coreVersion = '1.0.0';
+
+  /* ---------- ثبت بازی‌ها ---------- */
+  var games = {};
+  CP.registerGame = function (def) {
+    if (!def || !def.id || typeof def.create !== 'function') throw new Error('تعریف بازی ناقص است');
+    games[def.id] = def;
+  };
+  CP.getGame = function (id) { return games[id] || null; };
+  CP.listGames = function () {
+    return Object.keys(games).map(function (k) { return { id: k, title: games[k].title }; });
+  };
+
+  /* ---------- پیکربندی (آدرس پروژه و کلید عمومی) ---------- */
+  CP.parseLaunch = function (hash) {
+    var out = {};
+    String(hash || '').replace(/^#/, '').split('&').forEach(function (p) {
+      var i = p.indexOf('=');
+      if (i > 0) { try { out[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); } catch (e) {} }
+    });
+    return out;
+  };
+  function jwtRole(key) {
+    try {
+      var p = key.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      while (p.length % 4) p += '=';
+      return JSON.parse(atob(p)).role || '';
+    } catch (e) { return ''; }
+  }
+  CP.checkConfig = function (url, key) {
+    url = String(url || '').trim(); key = String(key || '').trim();
+    var u;
+    try { u = new URL(url); } catch (e) { return { error: 'آدرس پروژه معتبر نیست.' }; }
+    if (u.protocol !== 'https:') return { error: 'آدرس پروژه باید با https شروع شود.' };
+    if (!key || /\s/.test(key)) return { error: 'کلید معتبر نیست.' };
+    if (/^sb_secret_/i.test(key) || jwtRole(key) === 'service_role')
+      return { error: 'کلید محرمانه مجاز نیست.', secret: true };
+    return { url: u.origin, key: key };
+  };
+
+  /* ---------- ذخیره‌سازی محلی ---------- */
+  var KEY_CFG = 'classplay_config_v1', KEY_STU = 'classplay_student_v1', KEY_SND = 'classplay_sound_v1';
+  function lsGet(k) { try { return JSON.parse(root.localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function lsSet(k, v) { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function lsDel(k) { try { root.localStorage.removeItem(k); } catch (e) {} }
+  CP.store = {
+    getConfig: function () { return lsGet(KEY_CFG); },
+    setConfig: function (c) { lsSet(KEY_CFG, c); },
+    getStudent: function () { return lsGet(KEY_STU); },
+    setStudent: function (s) { lsSet(KEY_STU, s); },
+    clearStudent: function () { lsDel(KEY_STU); }
+  };
+
+  /* ---------- ارتباط با سرور (فقط سه تابع امن) ---------- */
+  CP.createApi = function (cfg, fetchFn) {
+    var f = fetchFn || function () { return root.fetch.apply(root, arguments); };
+    function rpc(name, body) {
+      return f(cfg.url + '/rest/v1/rpc/' + name, {
+        method: 'POST',
+        headers: { 'apikey': cfg.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (res) {
+        return res.text().then(function (t) {
+          var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {}
+          return { ok: res.ok, status: res.status, data: d };
+        });
+      }).catch(function () { return { ok: false, status: 0, data: null, network: true }; });
+    }
+    // خروجی یکدست: { ok:true, ...داده } یا { ok:false, error:'کد' }
+    function norm(r) {
+      if (r.network) return { ok: false, error: 'network' };
+      if (r.ok && r.data && typeof r.data === 'object') return r.data;
+      return { ok: false, error: 'server_' + r.status, detail: r.data };
+    }
+    return {
+      join: function (code, name) { return rpc('join_contest', { p_code: code, p_name: name }).then(norm); },
+      session: function (token) { return rpc('get_session', { p_token: token }).then(norm); },
+      submit: function (token, qid, selected, ms) {
+        return rpc('submit_answer', { p_token: token, p_question_id: qid, p_selected: selected, p_time_ms: ms }).then(norm);
+      }
+    };
+  };
+
+  var ERR = {
+    bad_code: 'کد مسابقه درست نیست یا مسابقه تمام شده. کد را دوباره از معلمت بپرس.',
+    bad_name: 'نامت باید بین ۲ تا ۳۰ حرف باشد.',
+    name_taken: 'این نام قبلاً در این مسابقه استفاده شده. نام کامل‌تری بنویس (مثلاً با حرف اول فامیلی).',
+    full: 'ظرفیت این مسابقه پر شده است.',
+    too_many: 'تلاش‌های اشتباه زیاد بود. چند دقیقه صبر کن و دوباره امتحان کن.',
+    bad_token: 'ورودت منقضی شده. دوباره وارد شو.',
+    not_active: 'مسابقه هنوز شروع نشده یا متوقف شده است.',
+    bad_question: 'این سؤال در مسابقه پیدا نشد.',
+    bad_choice: 'گزینه‌ی انتخاب‌شده معتبر نبود.',
+    network: 'اینترنت وصل نیست. بعد از وصل شدن دوباره تلاش کن.'
+  };
+  CP.errorText = function (code) { return ERR[code] || 'مشکلی پیش آمد (' + code + '). دوباره امتحان کن.'; };
+
+  /* ---------- صدا (ساخته‌شده با WebAudio؛ بدون فایل صوتی) ---------- */
+  CP.createSound = function () {
+    var ac = null, on = (lsGet(KEY_SND) !== false);
+    function ctx() {
+      if (!ac) { var AC = root.AudioContext || root.webkitAudioContext; if (AC) { try { ac = new AC(); } catch (e) {} } }
+      if (ac && ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
+      return ac;
+    }
+    function tone(freq, dur, type, delay, vol, slideTo) {
+      var c = ctx(); if (!c) return;
+      var t0 = c.currentTime + (delay || 0), o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.05);
+    }
+    function noise(dur, vol) {
+      var c = ctx(); if (!c) return;
+      var n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      var s = c.createBufferSource(), g = c.createGain();
+      s.buffer = buf; g.gain.value = vol || 0.25; s.connect(g); g.connect(c.destination); s.start();
+    }
+    var fx = {
+      click: function () { tone(520, 0.07, 'sine', 0, 0.12); },
+      correct: function () { tone(660, 0.14, 'triangle', 0, 0.2); tone(880, 0.14, 'triangle', 0.12, 0.2); tone(1175, 0.28, 'triangle', 0.24, 0.2); },
+      partial: function () { tone(660, 0.14, 'triangle', 0, 0.18); tone(880, 0.22, 'triangle', 0.12, 0.18); },
+      wrong: function () { tone(260, 0.28, 'square', 0, 0.12, 150); },
+      timeout: function () { tone(330, 0.2, 'sawtooth', 0, 0.1, 220); tone(220, 0.3, 'sawtooth', 0.2, 0.1, 140); },
+      pop: function () { noise(0.14, 0.28); },
+      finish: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.22, 'triangle', i * 0.13, 0.2); }); }
+    };
+    return {
+      isOn: function () { return on; },
+      setOn: function (v) { on = !!v; lsSet(KEY_SND, on); },
+      unlock: function () { ctx(); },
+      play: function (name) { if (!on) return; try { if (fx[name]) fx[name](); } catch (e) {} }
+    };
+  };
+
+  /* ---------- موتور اجرای سؤال‌ها ----------
+   * o = { api, token, game, questions, onScore(n), onDone(), onNotActive(), onBadToken(), onNetworkError(retryFn) }
+   * game (نمونه‌ی ساخته‌شده توسط ماژول بازی) باید این متدها را داشته باشد:
+   *   showQuestion(q, info), tick(left, total), onChoose(handler), showResult(result, extra) → Promise, setScore(n), destroy()
+   */
+  CP.createPlayEngine = function (o) {
+    var qs = o.questions || [], idx = 0, cur = null, shownAt = 0, startedAt = 0, left = 0;
+    var timerId = null, busy = false, dead = false, tried = null;
+
+    function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+    function startTimer() {
+      stopTimer();
+      timerId = setInterval(function () {
+        if (dead || !cur) return;
+        left = Math.max(0, cur.seconds - (Date.now() - startedAt) / 1000);
+        o.game.tick(left, cur.seconds);
+        if (left <= 0) { stopTimer(); submit(-1); }
+      }, 200);
+    }
+    function nextIndex() {
+      while (idx < qs.length && qs[idx].state === 'done') idx++;
+      return idx < qs.length ? idx : -1;
+    }
+    function show() {
+      if (dead) return;
+      var i = nextIndex();
+      if (i < 0) { cur = null; stopTimer(); o.onDone(); return; }
+      cur = qs[i]; busy = false;
+      tried = (cur.state === 'retry' && typeof cur.tried_display === 'number') ? cur.tried_display : null;
+      shownAt = startedAt = Date.now(); left = cur.seconds;
+      o.game.showQuestion(cur, {
+        attempt: cur.state === 'retry' ? 2 : 1, triedDisplay: tried,
+        index: i, total: qs.length, seconds: cur.seconds
+      });
+      o.game.tick(left, cur.seconds);
+      startTimer();
+    }
+    function submit(sel) {
+      if (dead || !cur || busy) return;
+      busy = true; stopTimer();
+      var q = cur, ms = Date.now() - shownAt;
+      o.api.submit(o.token, q.id, sel, ms).then(function (r) {
+        if (dead) return;
+        if (r.ok === false) {
+          if (r.error === 'network' || /^server_/.test(r.error || '')) {
+            // اتصال قطع شد: تایمر را از همان‌جا ادامه می‌دهیم و اجازه‌ی تلاش دوباره می‌دهیم
+            startedAt = Date.now() - (q.seconds - left) * 1000;
+            return o.onNetworkError(function () { busy = false; if (sel === -1) submit(-1); else submit(sel); });
+          }
+          if (r.error === 'not_active') return o.onNotActive();
+          if (r.error === 'bad_token') return o.onBadToken();
+          busy = false; return o.onNetworkError(function () { submit(sel); });
+        }
+        if (typeof r.score === 'number') o.onScore(r.score);
+        if (r.result === 'wrong_retry') {
+          q.state = 'retry'; q.attempts = 1; tried = sel;
+          return o.game.showResult(r, { chosen: sel, question: q }).then(function () {
+            if (dead) return;
+            busy = false; startedAt = Date.now() - (q.seconds - left) * 1000; startTimer();
+          });
+        }
+        q.state = 'done'; q.correct = (r.result === 'correct'); q.points_earned = r.points_earned || 0;
+        return o.game.showResult(r, { chosen: sel, question: q }).then(function () {
+          if (dead) return;
+          idx++; show();
+        });
+      });
+    }
+
+    o.game.onChoose(function (disp) { if (!busy && cur) submit(disp); });
+    return {
+      start: function () { show(); },
+      destroy: function () { dead = true; stopTimer(); }
+    };
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* ClassPlay Game: Balloons v1 — بازی بادکنک‌ها
+ * فقط ظاهر و انیمیشن. هیچ قانونی (امتیاز، تلاش، پاسخ صحیح) اینجا نیست؛ همه از نتیجه‌ی سرور می‌آید.
+ */
+(function (root) {
+  'use strict';
+  var CP = root.ClassPlay;
+  if (!CP || !CP.registerGame) throw new Error('ابتدا classplay-core.js را بارگذاری کن');
+
+  var COLORS = [
+    { a: '#ffc2d9', b: '#ff6fa3' },   // صورتی
+    { a: '#a6f3ea', b: '#38c9b8' },   // فیروزه‌ای
+    { a: '#d9ccff', b: '#9577ff' },   // بنفش
+    { a: '#ffedb0', b: '#ffc933' }    // زرد
+  ];
+  var FA = '۰۱۲۳۴۵۶۷۸۹';
+  function fa(n) { return String(n).replace(/\d/g, function (d) { return FA[d]; }); }
+
+  var CSS = [
+    '.bl-wrap{max-width:520px;margin:0 auto;padding:6px 4px 26px;font-family:Tahoma,Arial,sans-serif;color:#252047}',
+    '.bl-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}',
+    '.bl-pill{background:#fff;border-radius:20px;padding:6px 13px;font-weight:bold;box-shadow:0 2px 8px #4a3b8b1a;position:relative}',
+    '.bl-score b{color:#7354c8;font-size:16px}',
+    '.bl-float-pts{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-weight:bold;color:#13836f;opacity:0;pointer-events:none}',
+    '.bl-float-pts.go{animation:bl-rise 1.2s ease-out}',
+    '@keyframes bl-rise{0%{opacity:0;transform:translate(-50%,6px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}',
+    '.bl-timer{height:11px;background:#e9e4f7;border-radius:8px;overflow:hidden;margin-bottom:12px}',
+    '.bl-timer>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#29b8ad,#7354c8);transition:width .25s linear}',
+    '.bl-timer.low>i{background:linear-gradient(90deg,#ef6c9b,#e0457f)}',
+    '.bl-q{background:#fff;border-radius:20px;padding:16px 16px;font-size:18px;line-height:2;font-weight:bold;text-align:center;box-shadow:0 6px 20px #493b8b1a;min-height:84px;display:flex;align-items:center;justify-content:center}',
+    '.bl-hint{min-height:30px;text-align:center;font-size:14px;margin:10px 0 2px;font-weight:bold;color:#7354c8}',
+    '.bl-field{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin:6px auto 0;max-width:430px;padding:0 8px}',
+    '.bl-balloon{position:relative;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}',
+    '.bl-balloon:focus-visible{outline:3px solid #7354c8;outline-offset:4px;border-radius:30px}',
+    '.bl-balloon:disabled{cursor:default}',
+    '.bl-float{display:block;animation:bl-bob 3.4s ease-in-out infinite}',
+    '.bl-balloon:nth-child(2) .bl-float{animation-delay:-.8s}.bl-balloon:nth-child(3) .bl-float{animation-delay:-1.6s}.bl-balloon:nth-child(4) .bl-float{animation-delay:-2.4s}',
+    '@keyframes bl-bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-9px) rotate(1.2deg)}}',
+    '.bl-body{display:flex;align-items:center;justify-content:center;aspect-ratio:.84;width:100%;border-radius:50% 50% 47% 47%/56% 56% 44% 44%;',
+    'background:radial-gradient(circle at 32% 26%,var(--a) 0%,var(--b) 100%);box-shadow:inset -9px -12px 20px #00000014,0 8px 14px #4a3b8b1f;position:relative;padding:12px 14px 20px;overflow:hidden}',
+    '.bl-body:before{content:"";position:absolute;top:13%;left:20%;width:20%;height:13%;border-radius:50%;background:#ffffffb0;transform:rotate(-30deg)}',
+    '.bl-text{position:relative;text-align:center;font-weight:bold;color:#2a2150;line-height:1.7;word-break:break-word;font-size:16px}',
+    '.bl-text.m{font-size:14px}.bl-text.s{font-size:12.5px}.bl-text.xs{font-size:11.5px;line-height:1.6}',
+    '.bl-knot{display:block;width:0;height:0;margin:-3px auto 0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:10px solid var(--b)}',
+    '.bl-string{display:block;width:2px;height:26px;margin:0 auto;background:#3b2f7a55;border-radius:2px}',
+    '.bl-balloon.press .bl-float{transform:scale(.94)}',
+    '.bl-balloon.shake{animation:bl-shake .62s ease}',
+    '@keyframes bl-shake{0%,100%{transform:translateX(0) rotate(0)}12%{transform:translateX(-12px) rotate(-5deg)}28%{transform:translateX(11px) rotate(4deg)}44%{transform:translateX(-9px) rotate(-3deg)}60%{transform:translateX(7px) rotate(2deg)}78%{transform:translateX(-3px)}}',
+    '.bl-balloon.wrong .bl-body{filter:grayscale(.85) brightness(1.04);opacity:.55}',
+    '.bl-balloon.wrong .bl-text{opacity:.2}',
+    '.bl-balloon.wrong .bl-body:after{content:"✗";position:absolute;font-size:44px;color:#a52c50;font-weight:bold;opacity:.9}',
+    '.bl-balloon.glow{z-index:2}',
+    '.bl-balloon.glow .bl-float{animation:bl-glow 1.1s ease-in-out infinite alternate}',
+    '.bl-balloon.glow .bl-body{box-shadow:inset -9px -12px 20px #00000010,0 0 0 4px #fff,0 0 28px 10px #ffd84d,0 0 56px 18px #ffd84d66}',
+    '@keyframes bl-glow{from{transform:scale(1.02)}to{transform:scale(1.07)}}',
+    '.bl-balloon.glow .bl-body:after{content:"✓";position:absolute;top:17%;right:23%;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#13836f;color:#fff;font-size:16px;font-weight:bold}',
+    '.bl-balloon.pop{pointer-events:none;animation:bl-pop .38s ease-in forwards}',
+    '@keyframes bl-pop{0%{transform:scale(1);opacity:1}40%{transform:scale(1.18);opacity:1}100%{transform:scale(.1);opacity:0}}',
+    '.bl-part{position:absolute;left:50%;top:38%;width:9px;height:9px;border-radius:50%;background:var(--b);pointer-events:none;animation:bl-part .65s ease-out forwards}',
+    '@keyframes bl-part{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}',
+    '@media (prefers-reduced-motion:reduce){.bl-float,.bl-balloon.glow .bl-float{animation:none}.bl-balloon.shake{animation:none}}'
+  ].join('');
+
+  function sizeClass(len) { return len <= 14 ? '' : len <= 32 ? 'm' : len <= 64 ? 's' : 'xs'; }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  CP.registerGame({
+    id: 'balloons',
+    title: 'بادکنک‌ها',
+    version: 1,
+    questionTypes: ['mcq4'],
+    create: function (ctx) {
+      var sound = ctx.sound || { play: function () {} };
+      if (!root.document.getElementById('cp-balloons-css')) {
+        var st = root.document.createElement('style'); st.id = 'cp-balloons-css'; st.textContent = CSS;
+        root.document.head.appendChild(st);
+      }
+      var wrap = root.document.createElement('div');
+      wrap.className = 'bl-wrap'; wrap.setAttribute('dir', 'rtl');
+      wrap.innerHTML =
+        '<div class="bl-top"><span class="bl-pill" data-r="prog"></span>' +
+        '<span class="bl-pill bl-score">امتیاز: <b data-r="score">۰</b><span class="bl-float-pts" data-r="pts"></span></span></div>' +
+        '<div class="bl-timer" data-r="timer"><i></i></div>' +
+        '<div class="bl-q" data-r="q"></div>' +
+        '<div class="bl-hint" data-r="hint" aria-live="polite"></div>' +
+        '<div class="bl-field" data-r="field"></div>';
+      ctx.el.innerHTML = ''; ctx.el.appendChild(wrap);
+      function R(n) { return wrap.querySelector('[data-r="' + n + '"]'); }
+
+      var chooseHandler = null, balloons = [], locked = true, alive = true, shownScore = 0;
+
+      function setHint(t) { R('hint').textContent = t || ''; }
+
+      function particles(btn, color) {
+        for (var i = 0; i < 9; i++) {
+          var p = root.document.createElement('i'), ang = (Math.PI * 2 * i) / 9 + Math.random() * .5, d = 46 + Math.random() * 40;
+          p.className = 'bl-part';
+          p.style.setProperty('--b', color);
+          p.style.setProperty('--dx', Math.round(Math.cos(ang) * d) + 'px');
+          p.style.setProperty('--dy', Math.round(Math.sin(ang) * d) + 'px');
+          btn.appendChild(p);
+        }
+        setTimeout(function () { Array.prototype.forEach.call(btn.querySelectorAll('.bl-part'), function (n) { n.remove(); }); }, 800);
+      }
+      function popBalloon(i) {
+        var b = balloons[i]; if (!b || b.classList.contains('pop')) return;
+        particles(b, COLORS[i % 4].b); b.classList.add('pop'); b.disabled = true;
+      }
+
+      var api = {
+        showQuestion: function (q, info) {
+          if (!alive) return;
+          R('prog').textContent = 'سؤال ' + fa(info.index + 1) + ' از ' + fa(info.total);
+          R('q').textContent = q.prompt;
+          setHint(info.attempt === 2 ? 'یه فرصت دیگه داری! 💪' : '');
+          var field = R('field'); field.innerHTML = ''; balloons = [];
+          (q.options || []).forEach(function (txt, i) {
+            var c = COLORS[i % 4], b = root.document.createElement('button');
+            b.type = 'button'; b.className = 'bl-balloon';
+            b.style.setProperty('--a', c.a); b.style.setProperty('--b', c.b);
+            b.setAttribute('aria-label', 'گزینه ' + fa(i + 1) + ': ' + txt);
+            b.innerHTML = '<span class="bl-float"><span class="bl-body"><span class="bl-text ' + sizeClass(String(txt).length) + '"></span></span>' +
+              '<span class="bl-knot"></span><span class="bl-string"></span></span>';
+            b.querySelector('.bl-text').textContent = txt;
+            b.addEventListener('click', function () {
+              if (locked || b.disabled) return;
+              locked = true; sound.play('click');
+              b.classList.add('press'); setTimeout(function () { b.classList.remove('press'); }, 160);
+              if (chooseHandler) chooseHandler(i);
+            });
+            field.appendChild(b); balloons.push(b);
+          });
+          if (typeof info.triedDisplay === 'number' && balloons[info.triedDisplay]) {
+            balloons[info.triedDisplay].classList.add('wrong'); balloons[info.triedDisplay].disabled = true;
+          }
+          locked = false;
+        },
+        tick: function (left, total) {
+          var bar = R('timer'); bar.firstChild.style.width = Math.max(0, Math.min(100, (left / total) * 100)) + '%';
+          bar.classList.toggle('low', left <= 5);
+        },
+        onChoose: function (h) { chooseHandler = h; },
+        setScore: function (n) { R('score').textContent = fa(n); shownScore = n; },
+        showResult: function (res, extra) {
+          locked = true;
+          var chosen = extra && typeof extra.chosen === 'number' ? extra.chosen : -1;
+          var timeout = !!res.timeout || chosen < 0;
+          if (res.result === 'wrong_retry') {
+            sound.play('wrong'); setHint('یه بار دیگه امتحان کن! 💪');
+            if (balloons[chosen]) {
+              balloons[chosen].classList.add('shake');
+              return sleep(640).then(function () {
+                if (!alive || !balloons[chosen]) return;
+                balloons[chosen].classList.remove('shake'); balloons[chosen].classList.add('wrong'); balloons[chosen].disabled = true;
+                locked = false;
+              });
+            }
+            locked = false; return sleep(300);
+          }
+          var correct = res.result === 'correct';
+          var cd = typeof res.correct_display === 'number' ? res.correct_display : (correct ? chosen : -1);
+          if (correct) {
+            sound.play(res.attempt === 2 ? 'partial' : 'correct');
+            setHint(res.attempt === 2 ? 'درسته! (نصف امتیاز) ✨' : 'آفرین! 🎉');
+            if (res.points_earned) {
+              var pt = R('pts'); pt.textContent = '+' + fa(res.points_earned); pt.classList.remove('go'); void pt.offsetWidth; pt.classList.add('go');
+            }
+          } else {
+            sound.play(timeout ? 'timeout' : 'wrong');
+            setHint(timeout ? 'وقت تموم شد ⏰ جواب درست این بود' : 'جواب درست این بود 👀');
+            if (balloons[chosen] && chosen !== cd) { balloons[chosen].classList.remove('wrong'); balloons[chosen].classList.add('shake'); }
+          }
+          balloons.forEach(function (b) { b.disabled = true; });
+          return sleep(correct ? 350 : 700).then(function () {
+            if (!alive) return;
+            var popped = false;
+            balloons.forEach(function (b, i) { if (i !== cd) { popBalloon(i); popped = true; } });
+            if (popped) sound.play('pop');
+            if (balloons[cd]) { balloons[cd].classList.remove('wrong', 'shake'); balloons[cd].classList.add('glow'); }
+            return sleep(correct ? 1700 : 2600);
+          });
+        },
+        destroy: function () { alive = false; chooseHandler = null; if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }
+      };
+      api.setScore(0);
+      return api;
+    }
+  });
+})(window);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var CP = window.ClassPlay, $ = function (id) { return document.getElementById(id); };
+  var FA = '۰۱۲۳۴۵۶۷۸۹';
+  function fa(n) { return String(n).replace(/\d/g, function (d) { return FA[d]; }); }
+  var sound = CP.createSound(), api = null, cfg = null, token = null, poll = null, engine = null, game = null, launchCode = '';
+  var SCREENS = ['loading', 'error', 'join', 'lobby', 'play', 'done'];
+
+  function screen(name) {
+    SCREENS.forEach(function (n) { $('s-' + n).hidden = (n !== name); });
+    if (name !== 'lobby' && poll) { clearInterval(poll); poll = null; }
+  }
+  function showError(text, retry) {
+    $('errText').textContent = text; screen('error');
+    $('errRetry').hidden = !retry; $('errRetry').onclick = retry || null;
+  }
+  function cleanup() {
+    if (engine) { engine.destroy(); engine = null; }
+    if (game) { game.destroy(); game = null; }
+    $('net').hidden = true;
+  }
+
+  /* صدا */
+  function paintSound() { $('soundBtn').textContent = sound.isOn() ? '🔊' : '🔇'; }
+  $('soundBtn').onclick = function () { sound.unlock(); sound.setOn(!sound.isOn()); paintSound(); sound.play('click'); };
+  paintSound();
+  document.addEventListener('pointerdown', function () { sound.unlock(); }, { once: true });
+
+  /* ورود */
+  function normDigits(s) {
+    return String(s || '').replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); }).replace(/\s+/g, '');
+  }
+  function showJoin(msg) {
+    cleanup(); screen('join');
+    $('code').value = launchCode || $('code').value;
+    var m = $('joinMsg'); m.hidden = !msg; m.textContent = msg || '';
+    $('joinBtn').disabled = false;
+  }
+  $('joinBtn').onclick = function () {
+    var code = normDigits($('code').value), name = $('name').value.trim();
+    var m = $('joinMsg'); m.hidden = true;
+    if (!/^\d{4,10}$/.test(code)) { m.hidden = false; m.textContent = 'کد مسابقه را درست بنویس (فقط عدد).'; return; }
+    if (name.length < 2) { m.hidden = false; m.textContent = CP.errorText('bad_name'); return; }
+    $('joinBtn').disabled = true;
+    api.join(code, name).then(function (r) {
+      if (!r.ok) { $('joinBtn').disabled = false; m.hidden = false; m.textContent = CP.errorText(r.error); return; }
+      token = r.token;
+      CP.store.setStudent({ token: r.token, name: r.name, title: r.title, project: cfg.url });
+      resume();
+    });
+  };
+  $('wrongName').onclick = function () {
+    if (window.confirm('اسم قبلی‌ات پاک شود و دوباره وارد شوی؟ (معلم باید اسم قبلی را از فهرست حذف کند)')) {
+      CP.store.clearStudent(); token = null; showJoin('');
+    }
+  };
+
+  /* وضعیت مسابقه */
+  function resume() {
+    cleanup(); screen('loading');
+    api.session(token).then(function (s) {
+      if (s.ok) return handle(s);
+      if (s.error === 'bad_token') { CP.store.clearStudent(); token = null; return showJoin(CP.errorText('bad_token')); }
+      showError(CP.errorText(s.error === 'network' ? 'network' : s.error), resume);
+    });
+  }
+  function handle(s) {
+    if (s.status === 'waiting') return lobby(s);
+    if (s.status === 'active') return play(s);
+    return done(s);
+  }
+  function lobby(s) {
+    cleanup(); screen('lobby');
+    $('lobbyHello').textContent = 'سلام ' + s.name + '! 👋';
+    $('lobbyTitle').textContent = s.title || '';
+    if (poll) clearInterval(poll);
+    poll = setInterval(function () {
+      api.session(token).then(function (r) {
+        if (!poll) return;
+        if (r.ok && r.status !== 'waiting') handle(r);
+        else if (!r.ok && r.error === 'bad_token') { CP.store.clearStudent(); showJoin(CP.errorText('bad_token')); }
+      });
+    }, 3000);
+  }
+  function play(s) {
+    cleanup(); screen('play');
+    var def = CP.getGame(s.game || 'balloons');
+    if (!def) return showError('این بازی در دسترس نیست. از معلمت بپرس.', null);
+    game = def.create({ el: $('stage'), sound: sound, rtl: true });
+    game.setScore(s.score || 0);
+    engine = CP.createPlayEngine({
+      api: api, token: token, game: game, questions: s.questions || [],
+      onScore: function (n) { game.setScore(n); },
+      onDone: function () { api.session(token).then(function (r) { if (r.ok) done(r); else showError(CP.errorText(r.error), resume); }); },
+      onNotActive: resume,
+      onBadToken: function () { CP.store.clearStudent(); showJoin(CP.errorText('bad_token')); },
+      onNetworkError: function (retry) { $('net').hidden = false; $('netRetry').onclick = function () { $('net').hidden = true; retry(); }; }
+    });
+    engine.start();
+  }
+  function done(s) {
+    cleanup(); screen('done');
+    $('doneScore').textContent = fa(s.score || 0);
+    var qs = s.questions || [], total = qs.length, ok = qs.filter(function (q) { return q.correct; }).length, pct = total ? ok / total : 0;
+    var emoji = '🏆', title = 'مسابقه تمام شد!';
+    if (total) { if (pct >= .8) { emoji = '🏆'; title = 'عالی بود!'; } else if (pct >= .5) { emoji = '👏'; title = 'خیلی خوب بود!'; } else { emoji = '🌱'; title = 'آفرین، ادامه بده!'; } }
+    $('doneEmoji').textContent = emoji; $('doneTitle').textContent = title;
+    $('doneDetail').textContent = total ? ('درست: ' + fa(ok) + ' از ' + fa(total) + ' سؤال') : 'منتظر نتیجه‌ها از معلمت باش.';
+    sound.play('finish');
+  }
+
+  /* شروع */
+  var L = CP.parseLaunch(location.hash);
+  launchCode = normDigits(L.c || '');
+  if (L.u || L.k) {
+    var chk = CP.checkConfig(L.u, L.k);
+    if (chk.error) { showError('لینک مسابقه درست نیست. لینک را دوباره از معلمت بگیر.', null); return; }
+    CP.store.setConfig({ url: chk.url, key: chk.key });
+    try { history.replaceState(null, '', location.pathname + (L.c ? '#c=' + encodeURIComponent(L.c) : '')); } catch (e) {}
+  }
+  cfg = CP.store.getConfig();
+  if (!cfg || CP.checkConfig(cfg.url, cfg.key).error) { showError('لینک ناقص است. از معلمت بخواه لینک کامل مسابقه را برایت بفرستد.', null); return; }
+  api = CP.createApi(cfg);
+  var st = CP.store.getStudent();
+  if (st && st.token && st.project === cfg.url) { token = st.token; resume(); } else showJoin('');
+})();
+</script>
+</body>
+</html>
