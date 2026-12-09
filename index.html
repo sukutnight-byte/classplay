@@ -385,10 +385,7 @@ body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;po
     questionTypes: ['mcq4'],
     create: function (ctx) {
       var sound = ctx.sound || { play: function () {} };
-      if (!root.document.getElementById('cp-balloons-css')) {
-        var st = root.document.createElement('style'); st.id = 'cp-balloons-css'; st.textContent = CSS;
-        root.document.head.appendChild(st);
-      }
+      // ظاهر بادکنک‌ها از CSS اصلی صفحه می‌آید؛ CSS قدیمیِ تزریقی حذف شد تا طراحی جدید را نپوشاند.
       var wrap = root.document.createElement('div');
       wrap.className = 'bl-wrap'; wrap.setAttribute('dir', 'rtl');
       wrap.innerHTML =
