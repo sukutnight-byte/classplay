@@ -122,6 +122,10 @@ body.playing #s-play{flex:1 1 auto;min-height:0}body.playing #stage{height:100%}
     return String(s || '').replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
       .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); }).replace(/\s+/g, '');
   }
+  var SKIP_KEY = 'classplay_skip_resume';
+  function setSkip(on) { try { if (on) sessionStorage.setItem(SKIP_KEY, '1'); else sessionStorage.removeItem(SKIP_KEY); } catch (e) {} }
+  function getSkip() { try { return sessionStorage.getItem(SKIP_KEY) === '1'; } catch (e) { return false; } }
+  function pinCode(code) { try { history.replaceState(null, '', location.pathname + location.search + (code ? '#c=' + encodeURIComponent(code) : '')); } catch (e) {} }
   function showJoin(msg) {
     cleanup(); screen('join');
     $('code').value = launchCode || $('code').value;
@@ -137,7 +141,7 @@ body.playing #s-play{flex:1 1 auto;min-height:0}body.playing #stage{height:100%}
     api.join(code, name).then(function (r) {
       if (!r.ok) { $('joinBtn').disabled = false; m.hidden = false; m.textContent = CP.errorText(r.error); return; }
       token = r.token;
-      activeCode = code;
+      activeCode = code; setSkip(false); pinCode(code);
       CP.store.setStudent(code, { token: r.token, name: r.name, title: r.title, project: cfg.url, contestCode: code, at: Date.now() });
       resume();
     });
@@ -149,12 +153,16 @@ body.playing #s-play{flex:1 1 auto;min-height:0}body.playing #stage{height:100%}
   };
 
   /* وضعیت مسابقه */
-  function resume() {
+  // plain = شروع با لینک بدون کد مسابقه: فقط مسابقه‌ی تمام‌نشده خودکار باز می‌شود
+  function resume(plain) {
     cleanup(); screen('loading');
     api.session(token).then(function (s) {
-      if (s.ok) return handle(s);
+      if (s.ok) {
+        if (plain === true && s.status !== 'waiting' && s.status !== 'active') { token = null; activeCode = ''; return showJoin(''); }
+        return handle(s);
+      }
       if (s.error === 'bad_token') { CP.store.clearStudent(activeCode); token = null; return showJoin(CP.errorText('bad_token')); }
-      showError(CP.errorText(s.error === 'network' ? 'network' : s.error), resume);
+      showError(CP.errorText(s.error === 'network' ? 'network' : s.error), function () { resume(plain); });
     });
   }
   function handle(s) {
@@ -244,7 +252,7 @@ body.playing #s-play{flex:1 1 auto;min-height:0}body.playing #stage{height:100%}
     }
   }
 
-  $('otherContest').onclick = function () { launchCode = ''; activeCode = ''; token = null; showJoin(''); };
+  $('otherContest').onclick = function () { launchCode = ''; activeCode = ''; token = null; setSkip(true); pinCode(''); $('code').value = ''; showJoin(''); };
   function done(s) {
     cleanup(); screen('done');
     $('doneScore').textContent = fa(s.score || 0);
@@ -282,9 +290,10 @@ body.playing #s-play{flex:1 1 auto;min-height:0}body.playing #stage{height:100%}
   cfg = CP.store.getConfig();
   if (!cfg || CP.checkConfig(cfg.url, cfg.key).error) { showError('لینک ناقص است. از معلمت بخواه لینک کامل مسابقه را برایت بفرستد.', null); return; }
   api = CP.createApi(cfg);
-  var startCode = launchCode || CP.store.lastCode();
+  if (launchCode) setSkip(false);   // لینک دارای کد مسابقه همیشه همان مسابقه را باز می‌کند
+  var startCode = launchCode || (getSkip() ? '' : CP.store.lastCode());
   var st = startCode ? CP.store.getStudent(startCode) : null;
-  if (st && st.token && st.project === cfg.url) { activeCode = startCode; token = st.token; resume(); } else { showJoin(''); }
+  if (st && st.token && st.project === cfg.url) { activeCode = startCode; token = st.token; resume(!launchCode); } else { showJoin(''); }
 })();
 </script>
 </body>
