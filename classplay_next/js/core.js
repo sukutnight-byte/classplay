@@ -1,7 +1,7 @@
 /* ClassPlay Core v2.0 — هسته‌ی کلاینت
  * ثبت بازی‌ها، ارتباط با توابع امن Supabase، ذخیره‌ی توکن جدا برای هر مسابقه، صدا، موتور چهارگزینه‌ای.
  * قانون: امتیاز، درستی پاسخ و جریمه فقط در سرور تعیین می‌شود.
- * تغییر نسبت به v1: توکن هر مسابقه جدا ذخیره می‌شود (کد مسابقه ← توکن)؛ تابع عمومی call برای توابع آینده.
+ * تغییر نسبت به v1: توکن هر مسابقه جدا ذخیره می‌شود (کد مسابقه ← توکن)؛ کلید قدیمی دست‌نخورده می‌ماند؛ تابع عمومی call برای توابع آینده.
  */
 (function (root) {
   'use strict';
@@ -43,15 +43,18 @@
   };
 
   /* ---------- ذخیره‌سازی محلی ---------- */
-  var KEY_CFG = 'classplay_config_v1', KEY_OLD = 'classplay_student_v1', KEY_STU = 'classplay_students_v2', KEY_SND = 'classplay_sound_v1';
+  var KEY_CFG = 'classplay_config_v1', KEY_OLD = 'classplay_student_v1', KEY_STU = 'classplay_students_v2', KEY_MIG = 'classplay_migrated_v2', KEY_SND = 'classplay_sound_v1';
   function lsGet(k) { try { return JSON.parse(root.localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function lsSet(k, v) { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function lsDel(k) { try { root.localStorage.removeItem(k); } catch (e) {} }
   function allStudents() {
     var m = lsGet(KEY_STU); if (!m || typeof m !== 'object') m = {};
-    var old = lsGet(KEY_OLD); // انتقال یک‌باره از ساختار قدیمی (یک توکن کلی)
-    if (old && old.token && old.contestCode && !m[old.contestCode]) { m[old.contestCode] = old; lsSet(KEY_STU, m); }
-    if (old) lsDel(KEY_OLD);
+    // انتقال یک‌باره از ساختار قدیمی (یک توکن کلی). کلید قدیمی پاک نمی‌شود تا نسخه‌ی منتشرشده‌ی فعلی روی همین مرورگر دست‌نخورده بماند.
+    if (!lsGet(KEY_MIG)) {
+      var old = lsGet(KEY_OLD);
+      if (old && old.token && old.contestCode && !m[old.contestCode]) { m[old.contestCode] = old; lsSet(KEY_STU, m); }
+      lsSet(KEY_MIG, 1);
+    }
     return m;
   }
   CP.store = {
