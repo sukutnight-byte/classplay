@@ -1,0 +1,242 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ClassPlay · بادکنک‌ها</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;font-family:Tahoma,Arial,sans-serif;touch-action:manipulation;user-select:none}
+#bg,#field,#screen{position:fixed;inset:0}#bg svg{width:100%;height:100%}#field{z-index:2}
+#hud{position:fixed;inset:0 0 auto;z-index:5;padding:calc(8px + env(safe-area-inset-top)) 10px 0;pointer-events:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{color:#fff;font-weight:900;border:2px solid #fff;border-radius:16px;padding:5px 12px;box-shadow:0 4px 0 #0003;background:linear-gradient(#b07cff,#4f1fae);font-size:13px}
+#score{background:linear-gradient(#3f8fd6,#123a78);font-size:19px}#mute{pointer-events:auto;font:inherit;cursor:pointer}
+#banner{margin-top:7px;background:linear-gradient(#fffdf2,#ffefc0);border:2px solid #f2b13b;border-radius:16px;padding:6px 10px;text-align:center;font-weight:900;color:#3a1d6e;box-shadow:0 3px 0 #c98318}
+.bal{position:absolute;left:0;top:0;width:var(--w);will-change:transform;cursor:pointer}
+.b{display:flex;align-items:center;justify-content:center;width:var(--w);height:calc(var(--w)*1.17);border-radius:50% 50% 48% 48%/56% 56% 44% 44%;background:radial-gradient(ellipse 22% 16% at 33% 22%,#fff 0,#fff0 100%),radial-gradient(circle at 36% 30%,var(--l),var(--c) 40%,var(--d) 80%);box-shadow:inset -6px -10px 16px #0003,0 10px 16px #0005}
+.b span{color:#fff;font-weight:900;text-align:center;line-height:1.35;padding:0 8%;text-shadow:0 0 3px #000,0 2px 2px #0009;overflow-wrap:anywhere}
+.s{width:2px;height:30px;margin:0 auto;background:linear-gradient(#fff,#fff0)}
+.pop{animation:pop .28s ease-out forwards}@keyframes pop{to{scale:1.35;opacity:0}}
+.fl{position:absolute;z-index:4;font-weight:900;font-size:24px;color:#fff;text-shadow:0 0 6px #000;animation:up .9s forwards;pointer-events:none}@keyframes up{to{translate:0 -50px;opacity:0}}
+#screen{z-index:10;display:flex;overflow:auto;padding:18px}
+.card{margin:auto;width:100%;max-width:360px;background:#fffffff2;border-radius:26px;padding:22px;text-align:center;color:#3a1d6e;box-shadow:0 14px 34px #0004}
+input,.btn{font:inherit;width:100%;padding:12px;border-radius:14px;margin-top:10px;text-align:center}input{border:2px solid #cbb6f5}
+.btn{border:0;background:linear-gradient(#9b4dff,#5a1fc0);color:#fff;font-weight:900}
+#wheel{width:190px;height:190px;margin:14px auto 0;border-radius:50%;border:7px solid #ffd45a;transition:transform 4s cubic-bezier(.15,.7,.1,1)}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="bg"></div><div id="field"></div>
+<div id="hud" hidden><div class="row"><span class="chip" id="stageNo"></span><button class="chip" id="mute" aria-label="صدا">🔊</button><span class="chip" id="score"></span></div><div id="banner"></div></div>
+<div id="screen"><div class="card" id="card"></div></div>
+<script>
+/* ClassPlay Themes v1.0 — پس‌زمینه‌های مراحل
+ * نوع پیش‌فرض: {type:"preset", preset:"fantasy"}  |  تصویر اختصاصی: {type:"image", preset, url, fit, x, y, dim}
+ * وضعیت: فقط «fantasy» نهایی است. underwater و forest هنوز طراحی نهایی ندارند و موقتاً fantasy نمایش داده می‌شوند.
+ * رندر هیچ انیمیشنی روی تصویر اختصاصی ندارد؛ بادکنک‌ها جدا و فقط با transform حرکت می‌کنند.
+ */
+(function (root) {
+  'use strict';
+  var CP = root.ClassPlay = root.ClassPlay || {};
+  var SVG = {
+    fantasy: `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#1f7be0"/><stop offset=".45" stop-color="#6cc6ff"/><stop offset=".8" stop-color="#c8ecff"/><stop offset="1" stop-color="#fff2cf"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#fff3a8" stop-opacity=".6"/><stop offset="1" stop-color="#fff3a8" stop-opacity="0"/></radialGradient>
+<linearGradient id="cl" x2="0" y2="1"><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#b9d3f2"/></linearGradient>
+<linearGradient id="mt" x2="0" y2="1"><stop offset="0" stop-color="#b6c8ff"/><stop offset="1" stop-color="#8aa6e8"/></linearGradient>
+<linearGradient id="wl" x2="1"><stop offset="0" stop-color="#fff8ec"/><stop offset=".6" stop-color="#f0dcc0"/><stop offset="1" stop-color="#b89a7c"/></linearGradient>
+<linearGradient id="rf" x2="1"><stop offset="0" stop-color="#c79bff"/><stop offset=".5" stop-color="#7b3fe4"/><stop offset="1" stop-color="#46178f"/></linearGradient>
+<linearGradient id="wf" x2="1"><stop offset="0" stop-color="#bff3ff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#8fdcf5"/></linearGradient>
+<linearGradient id="h1" x2="0" y2="1"><stop offset="0" stop-color="#a6ef6e"/><stop offset="1" stop-color="#3f9e37"/></linearGradient>
+<linearGradient id="h2" x2="0" y2="1"><stop offset="0" stop-color="#7fdc4f"/><stop offset="1" stop-color="#23722a"/></linearGradient>
+<radialGradient id="tr" cx=".35" cy=".3"><stop offset="0" stop-color="#b8f27a"/><stop offset=".6" stop-color="#4cae3a"/><stop offset="1" stop-color="#22712a"/></radialGradient>
+<linearGradient id="rk" x2="0" y2="1"><stop offset="0" stop-color="#c9a37a"/><stop offset="1" stop-color="#7a5236"/></linearGradient>
+<g id="cloud"><ellipse cx="0" cy="18" rx="70" ry="22" fill="#a9c5ea" opacity=".6"/><circle cx="-35" cy="5" r="26" fill="url(#cl)"/><circle cx="0" cy="-8" r="34" fill="url(#cl)"/><circle cx="36" cy="4" r="25" fill="url(#cl)"/><ellipse cx="0" cy="14" rx="62" ry="16" fill="url(#cl)"/></g>
+<g id="tree"><circle cx="0" cy="0" r="20" fill="url(#tr)"/><circle cx="-15" cy="10" r="15" fill="url(#tr)"/><circle cx="15" cy="10" r="15" fill="url(#tr)"/></g>
+</defs>
+<rect width="400" height="800" fill="url(#sky)"/><circle cx="300" cy="150" r="170" fill="url(#sun)"/>
+<g fill="none" stroke-width="10" opacity=".5" stroke-linecap="round"><path d="M80 560 A220 220 0 0 1 520 560" stroke="#ff5f8f"/><path d="M90 560 A210 210 0 0 1 510 560" stroke="#ffa53a"/><path d="M100 560 A200 200 0 0 1 500 560" stroke="#ffe14a"/><path d="M110 560 A190 190 0 0 1 490 560" stroke="#6ee07a"/><path d="M120 560 A180 180 0 0 1 480 560" stroke="#55b8ff"/><path d="M130 560 A170 170 0 0 1 470 560" stroke="#a678ff"/></g>
+<g class="drift"><use href="#cloud" x="70" y="230"/><use href="#cloud" x="290" y="330" transform="scale(.8)" transform-origin="290 330"/></g>
+<path d="M-20 540 C40 440 110 450 150 520 C190 450 260 430 330 500 C360 470 400 470 420 500 V800 H-20Z" fill="url(#mt)" opacity=".8"/>
+<g class="bob"><ellipse cx="330" cy="420" rx="52" ry="15" fill="#5cc04a"/><path d="M280 422 C300 470 320 500 330 510 C342 498 362 470 380 422Z" fill="url(#rk)"/><use href="#tree" x="345" y="400" transform="scale(.7)" transform-origin="345 400"/><path d="M308 420 v-18 a10 10 0 0 1 20 0 v18Z" fill="url(#wl)"/><path d="M304 404 C312 392 316 384 318 376 C320 384 324 392 332 404Z" fill="url(#rf)"/></g>
+<g><path d="M30 600 V470 C30 455 150 455 150 470 V600Z" fill="url(#wl)"/><rect x="14" y="440" width="38" height="160" rx="6" fill="url(#wl)"/><rect x="128" y="440" width="38" height="160" rx="6" fill="url(#wl)"/><rect x="70" y="405" width="40" height="90" rx="6" fill="url(#wl)"/>
+<path d="M8 446 C20 420 28 400 33 376 C38 400 46 420 58 446Z" fill="url(#rf)"/><path d="M122 446 C134 420 142 400 147 376 C152 400 160 420 172 446Z" fill="url(#rf)"/><path d="M64 411 C78 380 86 360 90 336 C94 360 102 380 116 411Z" fill="url(#rf)"/>
+<path d="M90 336 v-20 l16 7 -16 7" fill="#ffd862"/><g fill="#5a3fa0"><rect x="26" y="470" width="12" height="18" rx="6"/><rect x="140" y="470" width="12" height="18" rx="6"/><rect x="84" y="430" width="12" height="18" rx="6"/></g>
+<path d="M76 600 v-38 a14 14 0 0 1 28 0 v38Z" fill="#6b4532"/></g>
+<path d="M160 620 C165 560 180 540 200 540 C220 540 232 560 236 620Z" fill="url(#rk)"/><rect x="186" y="545" width="26" height="110" rx="10" fill="url(#wf)"/><path class="fall" d="M199 548 V650" stroke="#fff" stroke-width="5" fill="none" opacity=".8"/>
+<path d="M-10 630 C70 570 150 590 210 625 C270 590 340 570 410 600 V800 H-10Z" fill="url(#h1)"/>
+<path d="M-10 630 C70 570 150 590 210 625 C270 590 340 570 410 600" fill="none" stroke="#d8ff9e" stroke-width="4" opacity=".8"/>
+<ellipse cx="200" cy="660" rx="60" ry="14" fill="#7fe0ff" opacity=".85"/>
+<use href="#tree" x="40" y="610"/><use href="#tree" x="350" y="600"/><use href="#tree" x="270" y="630" transform="scale(.8)" transform-origin="270 630"/>
+<path d="M-10 700 C80 660 170 680 230 700 C300 670 360 665 410 680 V800 H-10Z" fill="url(#h2)"/>
+<g><circle cx="40" cy="735" r="8" fill="#ff5fa2"/><circle cx="120" cy="760" r="7" fill="#ffb02e"/><circle cx="300" cy="745" r="8" fill="#b06bff"/><circle cx="360" cy="770" r="7" fill="#ff5fa2"/><g fill="#fff59a"><circle cx="40" cy="735" r="3"/><circle cx="120" cy="760" r="3"/><circle cx="300" cy="745" r="3"/><circle cx="360" cy="770" r="3"/></g></g>
+</svg>`
+  };
+  var PENDING = { underwater: 1, forest: 1 };
+  CP.themes = { list: ['fantasy', 'underwater', 'forest'], pending: PENDING };
+  function presetEl(name) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:absolute;inset:0';
+    d.innerHTML = SVG[name] || SVG.fantasy;
+    return d;
+  }
+  /* container: عنصر پس‌زمینه؛ bg: تنظیم مرحله؛ onReady: وقتی آماده شد */
+  CP.renderBackground = function (container, bg, onReady) {
+    bg = bg || { type: 'preset', preset: 'fantasy' };
+    container.textContent = '';
+    container.appendChild(presetEl(bg.preset));
+    var done = function () { if (onReady) onReady(); };
+    if (bg.type !== 'image' || !bg.url) return done();
+    var img = new Image(), finished = false;
+    var t = setTimeout(function () { if (!finished) { finished = true; done(); } }, 4000); // اگر دیر شد، پیش‌فرض می‌ماند
+    img.onload = function () {
+      if (finished) return; finished = true; clearTimeout(t);
+      var l = document.createElement('div'), fit = bg.fit === 'contain' ? 'contain' : 'cover';
+      var x = Math.max(0, Math.min(100, Number(bg.x) || 50)), y = Math.max(0, Math.min(100, Number(bg.y) || 50));
+      l.style.cssText = 'position:absolute;inset:0;background:url("' + String(bg.url).replace(/"/g, '%22') + '") ' + x + '% ' + y + '%/' + fit + ' no-repeat';
+      container.appendChild(l);
+      var dim = Math.max(0, Math.min(40, Number(bg.dim) || 0));
+      if (dim) { var o = document.createElement('div'); o.style.cssText = 'position:absolute;inset:0;background:rgba(0,0,0,' + dim / 100 + ')'; container.appendChild(o); }
+      done();
+    };
+    img.onerror = function () { if (!finished) { finished = true; clearTimeout(t); done(); } };
+    img.src = bg.url;
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function(){
+'use strict';
+var CP=window.ClassPlay, $=function(id){return document.getElementById(id);};
+var H=new URLSearchParams(location.hash.slice(1)), url=(H.get('u')||'').replace(/\/+$/,''), key=H.get('k')||'', code=H.get('c')||'';
+var TK='cp_rise_token_'+url+'_'+code, QK='cp_rise_queue_'+url+'_'+code;
+function load(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function save(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){}}
+var token=load(TK), S=null;
+function rpc(fn,body){return fetch(url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+var ERR={bad_code:'کد مسابقه درست نیست یا مسابقه تمام شده.',bad_name:'نامت باید بین ۲ تا ۳۰ حرف باشد.',name_taken:'این نام قبلاً استفاده شده.',full:'ظرفیت پر است.',too_many:'چند دقیقه صبر کن و دوباره امتحان کن.',low_score:'امتیاز برای گردونه کافی نیست.'};
+function fa(n){return Number(n).toLocaleString('fa-IR');}
+
+/* ---------- صدا ---------- */
+var muted=false, ac;
+function beep(f){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.2);}catch(e){}}
+$('mute').onclick=function(){muted=!muted;this.textContent=muted?'🔇':'🔊';};
+
+/* ---------- صفحه‌ها ---------- */
+var timer=null;
+function card(title,text,extra){stopGame();$('hud').hidden=true;$('screen').hidden=false;$('card').innerHTML='<h2></h2><p></p>'+(extra||'');$('card').querySelector('h2').textContent=title;$('card').querySelector('p').textContent=text;}
+function later(fn,ms){clearTimeout(timer);timer=setTimeout(fn,ms);}
+function join(msg){
+  card('🎈 بازی بادکنک‌ها',msg||'اسمت را بنویس.','<input id="name" maxlength="30" placeholder="نام و نام خانوادگی"><button class="btn" id="go">ورود</button>');
+  $('go').onclick=function(){var b=this,name=$('name').value.trim();if(name.length<2)return join(ERR.bad_name);b.disabled=true;
+    rpc('join_contest',{p_code:code,p_name:name}).then(function(r){if(!r.ok)return join(ERR[r.error]||'ورود انجام نشد.');token=r.token;save(TK,token);refresh();}).catch(function(){join('اینترنت را بررسی کن و دوباره بزن.');});};
+}
+function lost(){save(TK,null);save(QK,null);token=null;queue=[];join();}
+function refresh(){
+  clearTimeout(timer);
+  rpc('get_session',{p_token:token}).then(function(s){
+    if(!s.ok){if(s.error==='bad_token')return lost();throw new Error();}
+    S=s;
+    if(s.status==='waiting'){card('سلام '+s.name+' 👋','منتظر شروع مسابقه باش...');return later(refresh,3000);}
+    if(s.status!=='active')return finish();
+    if(s.game!=='rise'||!s.phrases||!s.phrases.length)return card('این بازی در دسترس نیست','از معلمت بپرس.');
+    start();
+  }).catch(function(){card('ارتباط برقرار نشد','دوباره تلاش می‌کنم...');later(refresh,3000);});
+}
+
+/* ---------- ارسال نتیجه‌ها (صف مقاوم در برابر قطع اینترنت) ---------- */
+var queue=[];try{queue=JSON.parse(load(QK))||[];}catch(e){}
+var sending=false;
+function persist(){save(QK,JSON.stringify(queue));}
+function flush(){
+  if(sending||!queue.length||!token)return;
+  sending=true;var it=queue[0];
+  rpc(it.fn,{p_token:token,p_question_id:it.id}).then(function(r){
+    sending=false;
+    if(!r.ok&&r.error==='bad_token')return lost();
+    queue.shift();persist();
+    if(!r.ok){if(r.error==='not_active')refresh();return flush();}
+    if(G){G.pts[it.id]=r.points_earned;showScore();
+      if(it.at&&!r.duplicate){floatText(it.at,r.outcome==='hit'?'+'+fa(r.points_earned):r.points_earned<0?'−'+fa(-r.points_earned):'✖');beep(r.outcome==='hit'?880:180);}}
+    flush();
+  }).catch(function(){sending=false;setTimeout(flush,2500);});
+}
+
+/* ---------- موتور مرحله‌ها ---------- */
+var G=null, raf=0, poll=null;
+var COLORS=[['#ffd1e6','#ff4f9a','#a30f57'],['#e6d4ff','#9b4dff','#4a12a8'],['#cfeaff','#2f9bff','#0d4aa8'],['#d6ffd0','#2fb350','#0f6a2c'],['#fff0b0','#f5a800','#a35f00'],['#ffe2c4','#ff8a1f','#a8430a']];
+var TRAVEL=[14,11,9,7,5.5];
+function stopGame(){cancelAnimationFrame(raf);clearInterval(poll);G=null;$('field').textContent='';}
+function showScore(){var n=0;for(var k in G.pts)n+=G.pts[k];$('score').textContent='⭐ '+fa(n);}
+function floatText(at,t){var d=document.createElement('div');d.className='fl';d.textContent=t;d.style.left=at[0]+'px';d.style.top=at[1]+'px';$('field').appendChild(d);setTimeout(function(){d.remove();},900);}
+function start(){
+  stopGame();
+  G={pts:{},stage:0,waiting:[],live:[],last:0,count:0};
+  S.phrases.forEach(function(p){if(p.outcome)G.pts[p.id]=p.points_earned;});
+  $('screen').hidden=true;$('hud').hidden=false;showScore();
+  poll=setInterval(function(){rpc('get_session',{p_token:token}).then(function(s){if(G&&s.ok&&s.status!=='active'){S=s;finish();}}).catch(function(){});},8000);
+  nextStage();raf=requestAnimationFrame(frame);flush();
+}
+function open(p){return !p.outcome&&!(p.id in G.pts)&&!queue.some(function(q){return q.id===p.id;});}
+function nextStage(){
+  var left=S.phrases.filter(open);
+  if(!left.length){G.waiting=[];G.ending=true;return;}
+  var n=left[0].stage, st=S.stages[n-1];
+  G.stage=n;G.waiting=left.filter(function(p){return p.stage===n;}).sort(function(){return Math.random()-.5;});
+  G.speed=TRAVEL[(st.speed||2)-1]||11;
+  CP.renderBackground($('bg'),st.background);
+  $('stageNo').textContent='مرحله '+fa(n)+' از '+fa(S.stages.length);$('banner').textContent=st.instruction;
+}
+function spawn(){
+  var W=innerWidth, H0=innerHeight, cols=3, cw=W/cols, w=Math.min(cw-10,130), free=[];
+  for(var c=0;c<cols;c++)if(!G.live.some(function(b){return b.col===c&&b.y>H0-w*1.75;}))free.push(c);
+  if(!free.length)return;
+  var col=free[Math.floor(Math.random()*free.length)], p=G.waiting.shift(), k=COLORS[G.count++%COLORS.length];
+  var el=document.createElement('div');el.className='bal';el.innerHTML='<div class="b"><span></span></div><div class="s"></div>';
+  var sp=el.querySelector('span');sp.textContent=p.text;sp.style.fontSize=w*(p.text.length>16?.12:p.text.length>8?.15:.19)+'px';
+  el.style.setProperty('--w',w+'px');['l','c','d'].forEach(function(v,i){el.style.setProperty('--'+v,k[i]);});
+  var b={el:el,id:p.id,col:col,x:col*cw+(cw-w)/2,y:H0};
+  el.onpointerdown=function(){if(b.done)return;b.done=true;el.firstChild.classList.add('pop');beep(520);
+    send('rise_pop',b.id,[b.x+w/3,b.y+w/3]);setTimeout(function(){remove(b);},280);};
+  el.style.transform='translate3d('+b.x+'px,'+b.y+'px,0)';
+  $('field').appendChild(el);G.live.push(b);G.gap=.7;
+}
+function remove(b){b.el.remove();if(G)G.live=G.live.filter(function(x){return x!==b;});}
+function send(fn,id,at){queue.push({fn:fn,id:id,at:at});persist();flush();}
+function frame(t){
+  if(!G)return;
+  var dt=Math.min(.05,(t-(G.last||t))/1000);G.last=t;G.gap=(G.gap||0)-dt;
+  if(G.waiting.length&&G.gap<=0)spawn();
+  G.live.slice().forEach(function(b){
+    if(b.done)return;
+    b.y-=(innerHeight+180)/G.speed*dt;b.el.style.transform='translate3d('+b.x+'px,'+b.y+'px,0)';
+    if(b.y<-b.el.offsetHeight){b.done=true;send('rise_escape',b.id);remove(b);}
+  });
+  /* مرحله‌ی بعد فقط وقتی سرور همه را تأیید کرده باشد */
+  if(!G.waiting.length&&!G.live.length){
+    if(!queue.length){if(G.ending||!S.phrases.some(open))return finish();nextStage();}
+    else flush();
+  }
+  raf=requestAnimationFrame(frame);
+}
+
+/* ---------- پایان و گردونه ---------- */
+function finish(){
+  card('پایان بازی 🎉','در حال خواندن امتیاز...');
+  if(queue.length&&S&&S.status==='active'){flush();return later(finish,1000);}
+  rpc('get_session',{p_token:token}).then(function(s){
+    if(!s.ok)return lost();
+    S=s;var w=s.wheel;
+    card('آفرین '+s.name+'! 🎉','امتیاز تو: '+fa(s.score),w&&(w.prize||s.score>=w.min_score)?'<div id="wheel"></div><button class="btn" id="spin">🎡 بچرخون!</button>':'');
+    if(!$('spin'))return;
+    var n=w.prizes.length;
+    $('wheel').style.background='conic-gradient('+w.prizes.map(function(_,i){return COLORS[i%6][1]+' '+i*360/n+'deg '+(i+1)*360/n+'deg';}).join()+')';
+    var won=function(p){$('spin').textContent='🎁 جایزهٔ تو: '+p;$('spin').disabled=true;};
+    if(w.prize)return won(w.prize);
+    $('spin').onclick=function(){var b=this;b.disabled=true;
+      rpc('spin_wheel',{p_token:token}).then(function(r){if(!r.ok){b.textContent=ERR[r.error]||'فعلاً نمی‌شود چرخاند.';b.disabled=false;return;}
+        $('wheel').style.transform='rotate('+(1800-(r.index+.5)*360/n)+'deg)';b.textContent='در حال چرخش...';later(function(){won(r.prize);beep(990);},4100);
+      }).catch(function(){b.textContent='دوباره بزن';b.disabled=false;});};
+  }).catch(function(){card('ارتباط برقرار نشد','دوباره تلاش می‌کنم...');later(finish,3000);});
+}
+
+CP.renderBackground($('bg'));
+if(!/^https:/.test(url)||!key||!code)card('لینک ناقص است','از معلمت لینک کامل را بگیر.');
+else if(token)refresh();else join();
+})();
+</script></body></html>
