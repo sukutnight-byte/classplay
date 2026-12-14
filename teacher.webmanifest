@@ -1,0 +1,18 @@
+{
+ "name": "ClassPlay معلم",
+ "short_name": "ClassPlay",
+ "start_url": "./teacher.html",
+ "scope": "./teacher.html",
+ "display": "standalone",
+ "background_color": "#5b36b0",
+ "theme_color": "#5b36b0",
+ "dir": "rtl",
+ "lang": "fa",
+ "icons": [
+  {
+   "src": "teacher-icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="teacher.webmanifest"><link rel="icon" href="teacher-icon.png"><link rel="apple-touch-icon" href="teacher-icon.png"><meta name="theme-color" content="#5b36b0">
+<title>ClassPlay | نسخه سوم</title>
+<style>
+:root{--ink:#19243d;--muted:#68758e;--purple:#6e55c8;--purple2:#9278e5;--pink:#ef79a5;--teal:#1da99e;--gold:#efc65e;--line:#e8e7f1;--shadow:0 18px 48px rgba(39,35,91,.11)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 5% 3%,rgba(255,184,212,.45),transparent 27%),radial-gradient(ellipse at 96% 8%,rgba(117,229,211,.32),transparent 29%),radial-gradient(ellipse at 52% 100%,rgba(192,177,255,.3),transparent 35%),linear-gradient(145deg,#f5f6ff,#fbf8ff 52%,#fffaf1);min-height:100vh}
+.wrap{max-width:1080px;margin:auto;padding:25px 17px 55px}.hero{background:linear-gradient(115deg,#292957 0%,#55439f 48%,#168e91 100%);color:white;border-radius:32px;padding:32px 30px;box-shadow:0 20px 48px #39336d38;position:relative;overflow:hidden;border:1px solid #ffffff80}.hero:before{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff25;border-radius:50%;left:-90px;top:-170px;box-shadow:0 0 0 24px #ffffff0a,0 0 0 50px #ffffff08}.hero:after{content:"✦  ✧  ◈  ✦";position:absolute;left:25px;bottom:15px;font-size:32px;opacity:.22;letter-spacing:8px}.hero h1{margin:0 0 9px;font-size:clamp(27px,4vw,36px);letter-spacing:-.5px}.hero p{margin:0;opacity:.9;line-height:2;font-size:14px}.tag{display:inline-flex;align-items:center;gap:7px;background:#ffffff20;border:1px solid #ffffff50;border-radius:30px;padding:7px 13px;font-size:11px;font-weight:bold;margin-bottom:14px;backdrop-filter:blur(8px)}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid #fff;border-radius:15px;padding:12px 17px;background:rgba(255,255,255,.78);color:#49436b;font:inherit;font-size:13px;font-weight:900;box-shadow:0 5px 16px #40356b10;cursor:pointer;transition:transform .15s,background .15s,color .15s}.tab:hover{transform:translateY(-2px)}.tab.active{background:linear-gradient(120deg,#5b45b2,#866ce0);color:white;border-color:transparent;box-shadow:0 9px 20px #7354c83a}
+.panel{background:rgba(255,255,255,.88);border:1px solid #ffffff;border-radius:27px;padding:24px;box-shadow:var(--shadow),inset 0 1px 0 #fff;margin-bottom:18px;backdrop-filter:blur(13px)}.panel h2{margin:0 0 17px;font-size:21px;color:#302b58;letter-spacing:-.2px}.muted{color:var(--muted);font-size:13px;line-height:1.95}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:flex;flex-direction:column;gap:8px}.field label{font-size:13px;font-weight:900;color:#51447f}.field input,.field select,.field textarea{font:inherit;font-size:14px;border:1.5px solid #e5e2ef;border-radius:15px;padding:13px 14px;background:#fff;color:var(--ink);width:100%;box-shadow:inset 0 2px 4px #3e347008;transition:border-color .2s,box-shadow .2s}.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#8b73dc;box-shadow:0 0 0 4px #8066d51c}.field textarea{min-height:90px;resize:vertical;line-height:1.8}.full{grid-column:1/-1}
+.btn{border:0;border-radius:15px;padding:12px 18px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;background:linear-gradient(115deg,#5842b0,#8a6de0);color:#fff;box-shadow:0 7px 16px #7354c82b;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.04);transform:translateY(-1px)}.btn:active{transform:translateY(1px)}.btn.teal{background:linear-gradient(115deg,#168f88,#31b9aa);box-shadow:0 7px 16px #1da99e30}.btn.gold{background:linear-gradient(115deg,#f4d98c,#f6c95d);color:#594318;box-shadow:0 7px 16px #d5a83b30}.btn.light{background:linear-gradient(135deg,#f5f2ff,#e9e3ff);color:#59449c;box-shadow:inset 0 0 0 1px #ded5fa}.btn.danger{background:linear-gradient(135deg,#fff0f3,#ffdfe8);color:#a52c50;box-shadow:inset 0 0 0 1px #ffd0dc}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.question{border:1px solid #eae6f4;border-radius:19px;padding:16px;margin:12px 0;background:linear-gradient(145deg,#fff,#fbfaff);box-shadow:0 7px 18px #40356b08}.qhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.qtitle{font-weight:900;line-height:1.9}.points{white-space:nowrap;background:#f0eafa;color:#6548a9;border-radius:20px;padding:6px 11px;font-size:12px;font-weight:bold}.opts{color:#69657e;font-size:13px;line-height:2.1;margin:9px 0}.correct{color:#13836f;font-weight:900}.notice{border-radius:16px;padding:13px 15px;background:#e7f8f3;color:#176d5a;font-size:13px;line-height:1.95;margin:13px 0;border:1px solid #d5f1e8}.warning{background:#fff7e2;color:#765a15;border-color:#f5e7bd}.hidden{display:none}.notice.error{background:#fff0f3;color:#a52c50;border-color:#ffd3df}.btn:disabled{opacity:.6;cursor:wait}.counter{font-size:13px;color:#887fa5;background:#f3f0fb;border-radius:20px;padding:4px 9px;margin-right:5px}.empty{text-align:center;padding:38px 20px;color:var(--muted);background:#faf9ff;border:1px dashed #dcd5ee;border-radius:19px}.report-table{width:100%;border-collapse:separate;border-spacing:0;margin:13px 0;font-size:13px;overflow:hidden;border:1px solid #e9e5f2;border-radius:15px}.report-table th,.report-table td{padding:12px 10px;border-bottom:1px solid #eeeaf5;text-align:right}.report-table th{background:#f2effb;color:#51447f;font-weight:900}.report-table tr:last-child td{border-bottom:0}.report-table tbody tr:nth-child(even){background:#fcfbff}.report-detail{background:linear-gradient(145deg,#fff,#fbfaff);border:1px solid #eae6f4;border-radius:17px;padding:14px;margin:11px 0;box-shadow:0 5px 15px #40356b08}.report-detail summary{cursor:pointer;font-weight:900;color:#4e4281;line-height:1.8}.report-good{color:#13836f;font-weight:900}.report-bad{color:#a52c50;font-weight:900}footer{text-align:center;color:#8b879b;font-size:12px;margin-top:25px;padding:14px}
+#cloudPanel{position:relative}#cloudPanel>h2:first-child{display:flex;align-items:center;gap:9px}#cloudPanel>h2:first-child:before{content:"";width:9px;height:25px;border-radius:9px;background:linear-gradient(#24b7a9,#8065d9);display:inline-block}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.hero{padding:25px 20px;border-radius:25px}.hero h1{font-size:27px}.panel{padding:17px;border-radius:22px}.wrap{padding:13px 11px 35px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tab{padding:12px 8px;font-size:12px}.actions .btn{flex:1 1 auto}.report-table{font-size:11px}.report-table th,.report-table td{padding:9px 6px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style></head>
+<body class="cp-locked"><main class="wrap">
+<header class="hero"><span class="tag">نسخه سوم · اتصال آنلاین</span><h1>🎮 ClassPlay</h1><p>بازی‌سازی آموزشی برای کلاس‌های تعاملی<br>سؤال‌هایت را بساز، ویرایش کن و با خیال راحت نگه دار.</p></header>
+<section class="panel" id="cloudPanel">
+<h2>☁️ اتصال آنلاین ClassPlay</h2>
+<p class="muted">در این مرحله اتصال امن معلم به Supabase را آزمایش می‌کنیم. سؤال‌های فعلی تا زمان تکمیل همگام‌سازی، در همین مرورگر باقی می‌مانند.</p>
+<div class="grid">
+  <div class="field full"><label for="supabaseUrl">Project URL</label><input id="supabaseUrl" type="url" placeholder="https://xxxxxxxx.supabase.co" autocomplete="url"></div>
+  <div class="field full"><label for="supabaseKey">Publishable key</label><input id="supabaseKey" type="password" placeholder="کلید عمومی Supabase" autocomplete="off"></div>
+</div>
+<div class="actions">
+  <button class="btn teal" id="connectBtn">بررسی اتصال</button>
+  <button class="btn light" id="showKeyBtn" type="button">نمایش / پنهان‌کردن کلید</button>
+</div>
+<div id="connectionStatus" class="notice warning" role="status">هنوز اتصالی برقرار نشده است. Project URL و کلید عمومی فقط در همین مرورگر نگه داشته می‌شوند تا هر بار دوباره تایپ نکنی؛ رمز عبور هیچ‌جا ذخیره نمی‌شود. ورود معلم فقط تا وقتی این تب باز است می‌ماند.</div>
+<div id="authArea" class="hidden">
+  <div class="grid">
+    <div class="field"><label for="teacherEmail">ایمیل معلم</label><input id="teacherEmail" type="email" placeholder="ایمیل شما" autocomplete="email"></div>
+    <div class="field"><label for="teacherPassword">رمز عبور</label><input id="teacherPassword" type="password" placeholder="حداقل ۶ کاراکتر" autocomplete="current-password"></div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="signUpBtn">ساخت حساب معلم</button>
+    <button class="btn teal" id="signInBtn">ورود معلم</button>
+    <button class="btn light" id="signOutBtn">خروج</button>
+    <button class="btn gold" id="accessTestBtn">🔍 آزمون دسترسی</button>
+  </div>
+  <p class="muted" id="authStatus"></p>
+  <div id="accessResult" class="notice hidden" role="status"></div>
+</div>
+<div class="notice warning">امنیت: فقط از Publishable key یا کلید عمومی anon استفاده کن. هرگز Secret key یا service_role را در این صفحه وارد نکن. برای ثبت پاسخ دانش‌آموزان، بعداً مسیر امن سمت سرور را جداگانه می‌سازیم.</div>
+</section>
+<nav class="tabs"><button class="tab active" data-tab="bank">📚 بانک سؤال‌ها</button><button class="tab" data-tab="contests">🏆 مسابقه‌ها</button><button class="tab" data-tab="settings">⚙️ تنظیم مسابقه</button></nav>
+<section id="bank" class="panel">
+<h2>بانک سؤال‌ها <span class="counter" id="count"></span></h2>
+<div class="notice">ذخیره خودکار فعال است: تغییرات در همین مرورگر و همین گوشی نگهداری می‌شود. برای انتقال به دستگاه دیگر، از «خروجی JSON» استفاده کن.</div>
+<div class="field full"><label>متن سؤال</label><textarea id="qtext" placeholder="سؤال را اینجا بنویس..."></textarea></div>
+<div class="grid" style="margin-top:12px">
+<div class="field"><label>گزینه ۱</label><input id="o0" placeholder="گزینه اول"></div><div class="field"><label>گزینه ۲</label><input id="o1" placeholder="گزینه دوم"></div>
+<div class="field"><label>گزینه ۳</label><input id="o2" placeholder="گزینه سوم"></div><div class="field"><label>گزینه ۴</label><input id="o3" placeholder="گزینه چهارم"></div>
+<div class="field"><label>پاسخ صحیح</label><select id="correct"><option value="0">گزینه ۱</option><option value="1">گزینه ۲</option><option value="2">گزینه ۳</option><option value="3">گزینه ۴</option></select></div>
+<div class="field"><label>امتیاز</label><input id="points" type="number" min="1" value="10"></div>
+</div>
+<div class="actions"><button class="btn" id="saveQ">＋ افزودن سؤال</button><button class="btn light hidden" id="cancelEdit">لغو ویرایش</button><button class="btn teal" id="export">⬇ دریافت بانک سؤال (JSON)</button><button class="btn light" id="importBtn">⬆ وارد کردن بانک سؤال</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+<div id="list"></div>
+</section>
+<section id="contests" class="panel hidden">
+<h2>🏆 مسابقه‌ها <span class="counter" id="contestCount"></span></h2>
+<div id="contestsLocked" class="notice warning">برای ساخت مسابقه، اول در بخش اتصال (بالای صفحه) وارد حساب معلم شو.</div>
+<div id="contestsArea" class="hidden">
+<div id="contestsHome">
+<div class="field full" style="margin-bottom:14px"><label for="studentBase">آدرس صفحه‌ی دانش‌آموز (فقط یک بار؛ بعد از قرار دادن فایل ClassPlay_Student.html روی اینترنت)</label><input id="studentBase" dir="ltr" placeholder="https://your-site.netlify.app/ClassPlay_Student.html"></div>
+<div class="grid">
+<div class="field full"><label for="cTitle">نام مسابقه</label><input id="cTitle" maxlength="80" placeholder="مثلاً: ادبیات فارسی، درس ۳"></div>
+<div class="field"><label for="cMode">شیوه اجرا</label><select id="cMode"><option value="live">مسابقه هم‌زمان کلاسی</option><option value="practice">تمرین انفرادی با زمان دلخواه</option></select></div>
+<div class="field"><label for="cSeconds">زمان پاسخ‌گویی هر سؤال (ثانیه)</label><input id="cSeconds" type="number" min="5" max="300" value="30"></div>
+<div class="field"><label for="cShuffleQ">ترتیب سؤال‌ها</label><select id="cShuffleQ"><option value="yes">برای هر دانش‌آموز تصادفی</option><option value="no">یکسان برای همه</option></select></div>
+<div class="field"><label for="cShuffleO">ترتیب گزینه‌ها</label><select id="cShuffleO"><option value="yes">برای هر دانش‌آموز تصادفی</option><option value="no">یکسان برای همه</option></select></div>
+</div>
+<div class="actions"><button class="btn" id="createContestBtn">＋ ساخت مسابقه و کد ورود</button><button class="btn light" id="reloadContestsBtn">↻ بازخوانی</button></div>
+<p class="muted" id="contestStatus"></p>
+<div id="contestList"></div>
+</div>
+<div id="reportView" class="hidden">
+<div class="actions" style="margin-top:0"><button class="btn light" id="reportBack">→ بازگشت به مسابقه‌ها</button><button class="btn teal" id="reportReload">↻ به‌روزرسانی گزارش</button><button class="btn gold" id="reportCsv">⬇ دریافت فایل Excel (CSV)</button></div>
+<h2 style="margin-top:14px">📊 گزارش مسابقهٔ «<span id="reportTitle"></span>»</h2>
+<p class="muted" id="reportMeta"></p><p class="muted" id="reportStatus"></p><div id="reportContent"></div>
+</div>
+<div id="questionsView" class="hidden">
+<div class="actions" style="margin-top:0"><button class="btn light" id="qcBack">→ بازگشت به مسابقه‌ها</button></div>
+<h2 style="margin-top:14px">📝 سؤال‌های «<span id="qcTitle"></span>» <span class="counter" id="qcCount"></span></h2>
+<p class="muted">کد ورود این مسابقه: <b dir="ltr" id="qcCode" style="font-size:20px;letter-spacing:4px"></b></p>
+<div class="field full"><label for="qcText">متن سؤال</label><textarea id="qcText" maxlength="500" placeholder="سؤال را اینجا بنویس..."></textarea></div>
+<div class="grid" style="margin-top:12px">
+<div class="field"><label for="qcO0">گزینه ۱</label><input id="qcO0" maxlength="120"></div>
+<div class="field"><label for="qcO1">گزینه ۲</label><input id="qcO1" maxlength="120"></div>
+<div class="field"><label for="qcO2">گزینه ۳</label><input id="qcO2" maxlength="120"></div>
+<div class="field"><label for="qcO3">گزینه ۴</label><input id="qcO3" maxlength="120"></div>
+<div class="field"><label for="qcCorrect">پاسخ صحیح</label><select id="qcCorrect"><option value="0">گزینه ۱</option><option value="1">گزینه ۲</option><option value="2">گزینه ۳</option><option value="3">گزینه ۴</option></select></div>
+<div class="field"><label for="qcPoints">امتیاز</label><input id="qcPoints" type="number" min="1" max="1000" value="10"></div>
+<div class="field"><label for="qcTime">زمان پاسخ‌گویی (ثانیه)</label><input id="qcTime" type="number" min="5" max="300" value="30"></div>
+</div>
+<div class="actions"><button class="btn" id="qcSave">＋ افزودن سؤال</button><button class="btn light hidden" id="qcCancel">لغو ویرایش</button><button class="btn teal" id="qcImport">⬇ وارد کردن از بانک محلی (نسخه ۲)</button></div>
+<p class="muted" id="qcStatus"></p>
+<div id="qcList"></div>
+</div>
+</div>
+</section>
+<section id="settings" class="panel hidden"><h2>تنظیم مسابقه</h2><div class="grid">
+<div class="field"><label>نام مسابقه</label><input id="contest" value="چالش دانایی"></div>
+<div class="field"><label>تعداد دانش‌آموزان</label><input id="students" type="number" min="1" value="13"></div>
+<div class="field"><label>زمان پاسخ‌گویی هر سؤال (ثانیه)</label><input id="seconds" type="number" min="5" value="30"></div>
+<div class="field"><label>شیوه اجرا</label><select id="mode"><option>مسابقه هم‌زمان کلاسی</option><option>تمرین انفرادی با زمان دلخواه</option></select></div>
+<div class="field"><label>ترتیب سؤال‌ها</label><select id="shuffleQ"><option value="yes">برای هر دانش‌آموز تصادفی</option><option value="no">یکسان برای همه</option></select></div>
+<div class="field"><label>ترتیب گزینه‌ها</label><select id="shuffleO"><option value="yes">برای هر دانش‌آموز تصادفی</option><option value="no">یکسان برای همه</option></select></div>
+</div>
+<div class="panel" style="margin-top:18px;background:linear-gradient(145deg,#fff8df,#fff 58%,#f4edff);border:1px solid #f1dfaa">
+<h2>🎁 تنظیم گردونهٔ جایزه</h2>
+<div class="notice">اگر امتیاز دانش‌آموز از حد تعیین‌شده بیشتر شود، پس از پایان مسابقه گردونه برایش نمایش داده می‌شود. هر خطی که بنویسی یک خانه از گردونه است.</div>
+<div class="grid">
+<div class="field"><label for="wheelThreshold">آستانهٔ امتیاز (گردونه برای امتیاز بالاتر از این عدد نمایش داده می‌شود)</label><input id="wheelThreshold" type="number" min="0" max="1000" value="80"></div>
+<div class="field"><label for="wheelEnabled">فعال بودن گردونه</label><select id="wheelEnabled"><option value="yes">فعال</option><option value="no">غیرفعال</option></select></div>
+<div class="field full"><label for="wheelPrizes">جایزه‌های گردونه (هر جایزه در یک خط)</label><textarea id="wheelPrizes" rows="7">یک ستارهٔ طلایی
+نشان افتخار
+انتخاب بازی کوتاه کلاس
+یک امتیاز تشویقی
+آفرین! قهرمان شدی
+جایزهٔ غافلگیرکننده</textarea></div>
+</div>
+<p class="muted">می‌توانی ۲ تا ۱۲ جایزه وارد کنی. جایزه‌ها در لینک ورود دانش‌آموز قرار می‌گیرند و برای همهٔ شرکت‌کنندگان همان مسابقه یکسان هستند. گردونه فقط جایزهٔ نمایشی می‌دهد و امتیاز ثبت‌شدهٔ مسابقه را تغییر نمی‌دهد.</p>
+<div class="actions"><button class="btn gold" id="saveWheelSettings" type="button">ذخیره تنظیمات گردونه</button></div><p class="muted" id="wheelSettingsStatus"></p>
+</div>
+<div class="notice warning">تنظیمات قدیمی این بخش فقط در همین مرورگر ذخیره می‌شوند. تنظیمات گردونه نیز در همین مرورگر ذخیره می‌شود و هنگام ساخت لینک ورود برای دانش‌آموزان به آن لینک افزوده خواهد شد.</div><div class="actions"><button class="btn" id="saveSettings">ذخیره تنظیمات</button></div><p class="muted" id="savedSettings"></p></section>
+<footer>ClassPlay · ابزار کمکی برای کلاس‌های تعاملی</footer></main>
+<script>
+const seed = [{"text": "کدام گزینه مبالغه وجود دارد؟", "options": ["ز سمش زمین شد همه چاک چاک", "بزد تیغ و بنداخت از بر سرش", "میانش به خنجر به دو نیم کرد", "فرو ریخت چون رود خون از برش"], "correct": 1, "points": 10}, {"text": "معنی کدام کلمه غلط است؟", "options": ["نخجیر شکار", "تیمار روانی", "پیکار نبرد", "کمند ریسمان"], "correct": 1, "points": 10}, {"text": "کدام گزینه غلط املایی دارد؟", "options": ["خوان", "آذرگشسپ", "گردی", "دستگاه"], "correct": 0, "points": 10}];
+const KEY='classplay_bank_v2', SET='classplay_settings_v2';
+let bank=[], editing=-1;
+try{bank=JSON.parse(localStorage.getItem(KEY)||'null')||seed}catch(e){bank=seed}
+function persist(){localStorage.setItem(KEY,JSON.stringify(bank));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){document.getElementById('count').textContent='('+bank.length+' سؤال)';let el=document.getElementById('list');if(!bank.length){el.innerHTML='<div class="empty">هنوز سؤالی ثبت نشده است.</div>';return}
+el.innerHTML=bank.map((q,i)=>`<article class="question"><div class="qhead"><div class="qtitle">${i+1}. ${esc(q.text)}</div><span class="points">${Number(q.points)||10} امتیاز</span></div><div class="opts">${q.options.map((o,j)=>`<div class="${j===Number(q.correct)?'correct':''}">${j+1}) ${esc(o)} ${j===Number(q.correct)?'✓':''}</div>`).join('')}</div><div class="actions"><button class="btn light" onclick="editQ(${i})">ویرایش</button><button class="btn danger" onclick="deleteQ(${i})">حذف</button></div></article>`).join('')}
+function clearForm(){editing=-1;['qtext','o0','o1','o2','o3'].forEach(id=>document.getElementById(id).value='');document.getElementById('correct').value='0';document.getElementById('points').value='10';document.getElementById('saveQ').textContent='＋ افزودن سؤال';document.getElementById('cancelEdit').classList.add('hidden')}
+function formData(){return {text:document.getElementById('qtext').value.trim(),options:[0,1,2,3].map(i=>document.getElementById('o'+i).value.trim()),correct:Number(document.getElementById('correct').value),points:Math.max(1,Number(document.getElementById('points').value)||10)}}
+document.getElementById('saveQ').onclick=()=>{let q=formData();if(!q.text||q.options.some(x=>!x)){alert('لطفاً متن سؤال و هر چهار گزینه را کامل کن.');return}if(editing<0)bank.push(q);else bank[editing]=q;persist();clearForm()};
+document.getElementById('cancelEdit').onclick=clearForm;
+window.editQ=i=>{let q=bank[i];editing=i;document.getElementById('qtext').value=q.text;q.options.forEach((v,j)=>document.getElementById('o'+j).value=v);document.getElementById('correct').value=q.correct;document.getElementById('points').value=q.points;document.getElementById('saveQ').textContent='ذخیره ویرایش';document.getElementById('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})};
+window.deleteQ=i=>{if(confirm('این سؤال حذف شود؟')){bank.splice(i,1);persist();if(editing===i)clearForm()}};
+document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify(bank,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='classplay-questions.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error();if(!confirm('با وارد کردن این فایل، بانک فعلی جایگزین شود؟'))return;bank=data;persist();alert('بانک سؤال‌ها وارد شد.')}catch(err){alert('فایل JSON معتبر نیست.')}e.target.value=''};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['bank','contests','settings'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab))});
+document.getElementById('saveSettings').onclick=()=>{let s={contest:contest.value,students:students.value,seconds:seconds.value,mode:mode.value,shuffleQ:shuffleQ.value,shuffleO:shuffleO.value};localStorage.setItem(SET,JSON.stringify(s));savedSettings.textContent='تنظیمات ذخیره شد: '+s.contest+' · '+s.students+' دانش‌آموز';};
+try{let s=JSON.parse(localStorage.getItem(SET)||'null');if(s){contest.value=s.contest;students.value=s.students;seconds.value=s.seconds;mode.value=s.mode;shuffleQ.value=s.shuffleQ;shuffleO.value=s.shuffleO}}catch(e){}
+render();
+</script>
+<script>
+/* ClassPlay v3.1 — اتصال به Supabase (بدون کتابخانه‌ی خارجی) */
+(function(){
+  'use strict';
+  var CLOUD_KEY = 'classplay_cloud_v3';
+  var $ = function(id){ return document.getElementById(id); };
+  var cloud = { url:'', key:'', session:null, connected:false };
+  var listeners = [];
+  function emitAuth(){ listeners.forEach(function(f){ try{ f(!!cloud.session); }catch(e){} }); }
+
+  function setStatus(msg, type){
+    var el = $('connectionStatus');
+    el.textContent = msg;
+    el.className = 'notice' + (type === 'ok' ? '' : type === 'error' ? ' error' : ' warning');
+  }
+  function setAuthStatus(msg, type){
+    var el = $('authStatus');
+    el.textContent = msg;
+    el.style.color = type === 'error' ? '#a52c50' : type === 'ok' ? '#176d5a' : '';
+  }
+  function busy(btn, on, label){
+    if(on){ btn.dataset.label = btn.textContent; btn.textContent = label || 'لطفاً صبر کن...'; btn.disabled = true; }
+    else { btn.textContent = btn.dataset.label || btn.textContent; btn.disabled = false; }
+  }
+
+  function cleanUrl(raw){
+    raw = String(raw || '').trim();
+    if(!raw) return { error:'آدرس Project URL را وارد کن.' };
+    if(!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+    var u;
+    try{ u = new URL(raw); }catch(e){ return { error:'آدرس واردشده معتبر نیست. نمونه درست: https://abcdefgh.supabase.co' }; }
+    if(u.protocol !== 'https:') return { error:'آدرس باید با https شروع شود.' };
+    return { url: u.origin };
+  }
+
+  function decodeJwtRole(key){
+    try{
+      var p = key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+      while(p.length % 4) p += '=';
+      return JSON.parse(atob(p)).role || '';
+    }catch(e){ return ''; }
+  }
+  function checkKey(raw){
+    var key = String(raw || '').trim();
+    if(!key) return { error:'کلید عمومی (Publishable key) را وارد کن.' };
+    if(/\s/.test(key)) return { error:'کلید نباید فاصله یا خط جدید داشته باشد. دوباره کپی کن.' };
+    if(/^sb_secret_/i.test(key) || decodeJwtRole(key) === 'service_role'){
+      return { error:'⛔ این کلید محرمانه (Secret / service_role) است و نباید در این صفحه استفاده شود. فقط کلید Publishable را وارد کن.', danger:true };
+    }
+    return { key: key };
+  }
+
+  var SESS_KEY = 'classplay_session_v3';
+  function jwtExp(token){
+    try{
+      var p = String(token).split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+      while(p.length % 4) p += '=';
+      return JSON.parse(atob(p)).exp || null;
+    }catch(e){ return null; }
+  }
+  function storeSession(){
+    try{
+      sessionStorage.removeItem(SESS_KEY); localStorage.removeItem(SESS_KEY);
+      if(cloud.session) (localStorage.getItem('classplay_remember') === '1' ? localStorage : sessionStorage)
+        .setItem(SESS_KEY, JSON.stringify(cloud.session));
+    }catch(e){}
+  }
+  function setSession(data){
+    cloud.session = {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      user: data.user || (cloud.session && cloud.session.user) || null
+    };
+    storeSession();
+  }
+  function clearSession(){ cloud.session = null; storeSession(); emitAuth(); }
+  function refreshSession(){
+    if(!cloud.session || !cloud.session.refresh_token) return Promise.resolve(false);
+    return fetch(cloud.url + '/auth/v1/token?grant_type=refresh_token', {
+      method:'POST',
+      headers:{ 'apikey': cloud.key, 'Content-Type':'application/json' },
+      body: JSON.stringify({ refresh_token: cloud.session.refresh_token })
+    }).then(function(res){
+      return res.json().then(function(d){
+        if(res.ok && d && d.access_token){ setSession(d); return true; }
+        clearSession(); return false;
+      });
+    }).catch(function(){ return false; });
+  }
+  function ensureFresh(){
+    if(!cloud.session) return Promise.resolve();
+    var exp = jwtExp(cloud.session.access_token);
+    if(exp && exp - Math.floor(Date.now()/1000) < 60) return refreshSession().then(function(){});
+    return Promise.resolve();
+  }
+
+  function headers(extra){
+    var h = { 'apikey': cloud.key, 'Content-Type': 'application/json' };
+    if(cloud.session && cloud.session.access_token) h['Authorization'] = 'Bearer ' + cloud.session.access_token;
+    if(extra) for(var k in extra) h[k] = extra[k];
+    return h;
+  }
+  function call(path, method, body, extra){
+    return ensureFresh().then(function(){
+      var opts = { method: method || 'GET', headers: headers(extra) };
+      if(body !== undefined) opts.body = JSON.stringify(body);
+      return fetch(cloud.url + path, opts);
+    }).then(function(res){
+      return res.text().then(function(t){
+        var data = null;
+        try{ data = t ? JSON.parse(t) : null; }catch(e){ data = { raw:t }; }
+        return { ok:res.ok, status:res.status, data:data };
+      });
+    });
+  }
+
+  function faError(r){
+    var d = r.data || {};
+    var msg = String(d.msg || d.message || d.error_description || d.error || '');
+    var code = String(d.error_code || d.code || '');
+    var m = msg.toLowerCase();
+    if(r.status === 429 || code === 'over_email_send_rate_limit' || m.indexOf('rate limit') > -1)
+      return 'تعداد درخواست‌ها زیاد بوده. چند دقیقه صبر کن و دوباره امتحان کن.';
+    if(code === 'invalid_credentials' || m.indexOf('invalid login') > -1) return 'ایمیل یا رمز عبور درست نیست.';
+    if(code === 'email_not_confirmed' || m.indexOf('not confirmed') > -1) return 'ایمیل هنوز تأیید نشده است. صندوق ایمیلت را بررسی کن و روی لینک تأیید بزن.';
+    if(code === 'user_already_exists' || m.indexOf('already registered') > -1) return 'برای این ایمیل قبلاً حساب ساخته شده است. به‌جای «ساخت حساب»، «ورود معلم» را بزن.';
+    if(code === 'weak_password' || m.indexOf('at least') > -1) return 'رمز عبور ضعیف است؛ حداقل ۶ کاراکتر بگذار.';
+    if(code === 'signup_disabled' || m.indexOf('signups not allowed') > -1) return 'ساخت حساب جدید در پروژه غیرفعال است.';
+    if(m.indexOf('invalid email') > -1 || code === 'email_address_invalid') return 'قالب ایمیل درست نیست.';
+    return 'خطا' + (r.status ? ' (' + r.status + ')' : '') + (msg ? ': ' + msg : '');
+  }
+
+  function saveCloud(){
+    try{ localStorage.setItem(CLOUD_KEY, JSON.stringify({ url:cloud.url, key:cloud.key })); }catch(e){}
+  }
+
+  /* ---------- بررسی اتصال ---------- */
+  function connect(){
+    var u = cleanUrl($('supabaseUrl').value);
+    if(u.error){ setStatus(u.error, 'error'); return Promise.resolve(); }
+    var k = checkKey($('supabaseKey').value);
+    if(k.error){
+      setStatus(k.error, 'error');
+      if(k.danger) $('supabaseKey').value = '';
+      return Promise.resolve();
+    }
+    cloud.url = u.url; cloud.key = k.key; clearSession(); cloud.connected = false;
+    $('supabaseUrl').value = cloud.url;
+    var btn = $('connectBtn');
+    busy(btn, true, 'در حال بررسی...');
+    setStatus('در حال تماس با Supabase ...', 'warn');
+    return call('/auth/v1/settings', 'GET').then(function(r){
+      if(r.ok && r.data && typeof r.data === 'object'){
+        cloud.connected = true;
+        saveCloud();
+        $('authArea').classList.remove('hidden');
+        setStatus('✅ اتصال برقرار شد. آدرس و کلید عمومی درست هستند. حالا می‌توانی وارد حساب معلم شوی.', 'ok');
+      } else if(r.status === 401 || r.status === 403){
+        $('authArea').classList.add('hidden');
+        setStatus('❌ کلید پذیرفته نشد. مطمئن شو «Publishable key» را کامل و بدون فاصله کپی کرده‌ای و متعلق به همین پروژه است.', 'error');
+      } else if(r.status === 404){
+        $('authArea').classList.add('hidden');
+        setStatus('❌ این آدرس پیدا نشد. Project URL را دوباره از Supabase کپی کن.', 'error');
+      } else {
+        $('authArea').classList.add('hidden');
+        setStatus('❌ پاسخ نامنتظره از سرور (کد ' + r.status + ').', 'error');
+      }
+    }).catch(function(){
+      $('authArea').classList.add('hidden');
+      setStatus('❌ ارتباط برقرار نشد. اینترنت را بررسی کن و مطمئن شو آدرس Project URL درست است.', 'error');
+    }).then(function(){ busy(btn, false); });
+  }
+
+  /* ---------- حساب معلم ---------- */
+  function readCreds(){
+    var email = $('teacherEmail').value.trim();
+    var pass = $('teacherPassword').value;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ setAuthStatus('ایمیل را درست وارد کن.', 'error'); return null; }
+    if(pass.length < 6){ setAuthStatus('رمز عبور باید حداقل ۶ کاراکتر باشد.', 'error'); return null; }
+    return { email:email, password:pass };
+  }
+  function onSignedIn(data){
+    setSession(data);
+    emitAuth();
+    $('teacherPassword').value = '';
+    setAuthStatus('✅ وارد شدی: ' + ((data.user && data.user.email) || ''), 'ok');
+  }
+  function signUp(){
+    if(!cloud.connected){ setAuthStatus('اول «بررسی اتصال» را بزن.', 'error'); return; }
+    var c = readCreds(); if(!c) return;
+    var btn = $('signUpBtn'); busy(btn, true);
+    call('/auth/v1/signup', 'POST', c).then(function(r){
+      if(!r.ok){ setAuthStatus(faError(r), 'error'); return; }
+      if(r.data && r.data.access_token){ onSignedIn(r.data); }
+      else { setAuthStatus('✅ حساب ساخته شد. اگر تأیید ایمیل فعال باشد، به ایمیلت یک لینک تأیید فرستاده شده؛ روی آن بزن و بعد «ورود معلم» را بزن.', 'ok'); }
+    }).catch(function(){ setAuthStatus('ارتباط برقرار نشد. اینترنت را بررسی کن.', 'error'); })
+      .then(function(){ busy(btn, false); });
+  }
+  function signIn(){
+    if(!cloud.connected){ setAuthStatus('اول «بررسی اتصال» را بزن.', 'error'); return; }
+    var c = readCreds(); if(!c) return;
+    var btn = $('signInBtn'); busy(btn, true);
+    call('/auth/v1/token?grant_type=password', 'POST', c).then(function(r){
+      if(!r.ok || !r.data || !r.data.access_token){ setAuthStatus(faError(r), 'error'); return; }
+      onSignedIn(r.data);
+    }).catch(function(){ setAuthStatus('ارتباط برقرار نشد. اینترنت را بررسی کن.', 'error'); })
+      .then(function(){ busy(btn, false); });
+  }
+  function signOut(){
+    if(!cloud.session){ setAuthStatus('الان وارد حساب نشده‌ای.', 'warn'); return; }
+    var btn = $('signOutBtn'); busy(btn, true);
+    call('/auth/v1/logout', 'POST').catch(function(){}).then(function(){
+      clearSession();
+      $('accessResult').classList.add('hidden');
+      setAuthStatus('از حساب خارج شدی.', 'ok');
+      busy(btn, false);
+    });
+  }
+
+  /* ---------- آزمون دسترسی ---------- */
+  var TABLES = ['contests','questions','participants','responses'];
+  function rest(table, withSession){
+    var pre = withSession ? ensureFresh() : Promise.resolve();
+    return pre.then(function(){
+      var h = { 'apikey': cloud.key };
+      if(withSession && cloud.session) h['Authorization'] = 'Bearer ' + cloud.session.access_token;
+      return fetch(cloud.url + '/rest/v1/' + table + '?select=id&limit=1000', { headers:h });
+    }).then(function(res){
+      return res.text().then(function(t){
+        var d = null; try{ d = JSON.parse(t); }catch(e){}
+        return { status:res.status, n: Array.isArray(d) ? d.length : null };
+      });
+    });
+  }
+  function showAccess(msg, type){
+    var el = $('accessResult');
+    el.classList.remove('hidden');
+    el.textContent = msg;
+    el.className = 'notice' + (type === 'ok' ? '' : type === 'error' ? ' error' : ' warning');
+    el.style.whiteSpace = 'pre-line';
+  }
+  function testAccess(){
+    if(!cloud.connected || !cloud.session){ showAccess('اول وارد حساب معلم شو.', 'error'); return; }
+    var btn = $('accessTestBtn'); busy(btn, true, 'در حال آزمون...');
+    Promise.all(TABLES.map(function(t){
+      return Promise.all([rest(t, true), rest(t, false)]).then(function(r){ return { t:t, teacher:r[0], anon:r[1] }; });
+    })).then(function(rows){
+      var lines = [], leak = false, teacherFail = false, total = 0;
+      rows.forEach(function(x){
+        var tOk = x.teacher.status === 200 && x.teacher.n !== null;
+        var aN = x.anon.n;
+        if(!tOk) teacherFail = true; else total += x.teacher.n;
+        if(aN !== null && aN > 0) leak = true;
+        lines.push(x.t + ': معلم ← ' + (tOk ? x.teacher.n + ' ردیف' : 'خطا ' + x.teacher.status) +
+          ' | بدون ورود ← ' + (aN === null ? 'بسته (' + x.anon.status + ')' : aN + ' ردیف'));
+      });
+      var head, type;
+      if(leak){ head = '⛔ هشدار: کاربر بدون ورود توانست اطلاعات را ببیند! همین‌جا متوقف شو و این نتیجه را برایم بفرست.'; type = 'error'; }
+      else if(teacherFail){ head = '❌ حساب معلم به یکی از جدول‌ها دسترسی نداشت.'; type = 'error'; }
+      else if(total === 0){ head = '✅ معلم به هر چهار جدول دسترسی دارد و بدون ورود چیزی دیده نمی‌شود. ولی جدول‌ها هنوز خالی‌اند، پس این آزمون هنوز نمی‌تواند محافظت را کامل ثابت کند. بعد از ساخت اولین مسابقه دوباره امتحانش می‌کنیم.'; type = 'warn'; }
+      else { head = '✅ معلم اطلاعات را می‌بیند و کاربر بدون ورود چیزی نمی‌بیند.'; type = 'ok'; }
+      showAccess(head + '\n' + lines.join('\n'), type);
+    }).catch(function(){ showAccess('ارتباط برقرار نشد. اینترنت را بررسی کن.', 'error'); })
+      .then(function(){ busy(btn, false); });
+  }
+
+  function toggleKey(){
+    var f = $('supabaseKey');
+    f.type = f.type === 'password' ? 'text' : 'password';
+  }
+
+  $('connectBtn').addEventListener('click', connect);
+  $('showKeyBtn').addEventListener('click', toggleKey);
+  $('signUpBtn').addEventListener('click', signUp);
+  $('signInBtn').addEventListener('click', signIn);
+  $('signOutBtn').addEventListener('click', signOut);
+  $('accessTestBtn').addEventListener('click', testAccess);
+
+  try{
+    var saved = JSON.parse(localStorage.getItem(CLOUD_KEY) || 'null');
+    if(saved){ $('supabaseUrl').value = saved.url || ''; $('supabaseKey').value = saved.key || ''; }
+  }catch(e){}
+
+  /* بازگرداندن ورود بعد از تازه‌کردن صفحه (فقط تا وقتی تب باز است) */
+  (function restore(){
+    var u = cleanUrl($('supabaseUrl').value), k = checkKey($('supabaseKey').value), raw = null;
+    try{ raw = JSON.parse(sessionStorage.getItem(SESS_KEY) || localStorage.getItem(SESS_KEY) || 'null'); }catch(e){}
+    if(u.error || k.error || !raw || !raw.access_token) return;
+    cloud.url = u.url; cloud.key = k.key; cloud.session = raw;
+    ensureFresh().then(function(){
+      if(!cloud.session) return null;
+      return call('/auth/v1/user', 'GET');
+    }).then(function(r){
+      if(r && r.ok && r.data && r.data.email){
+        cloud.connected = true;
+        $('authArea').classList.remove('hidden');
+        setStatus('✅ اتصال برقرار است.', 'ok');
+        setAuthStatus('✅ وارد شدی: ' + r.data.email, 'ok');
+        emitAuth();
+      } else { clearSession(); }
+    }).catch(function(){ /* اینترنت قطع است؛ نشست حفظ می‌شود */ });
+  })();
+
+  window.ClassPlayCloud = { state: cloud, call: call, onAuthChange: function(f){ listeners.push(f); } };
+})();
+</script>
+<script>
+/* ClassPlay v3.2 — ساخت مسابقه و کد ورود (پنل معلم) */
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var C = window.ClassPlayCloud;
+  var contests = [];
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function say(msg, type){
+    var el = $('contestStatus');
+    el.textContent = msg;
+    el.style.color = type === 'error' ? '#a52c50' : type === 'ok' ? '#176d5a' : '';
+  }
+  function loggedIn(){ return !!(C.state.connected && C.state.session); }
+
+  function genCode(){
+    var a = new Uint32Array(1);
+    crypto.getRandomValues(a);
+    return String(100000 + (a[0] % 900000));   // کد ۶ رقمی
+  }
+
+  function explain(r){
+    var d = r.data || {}, code = String(d.code || ''), msg = String(d.message || '');
+    if(r.status === 401 || /jwt/i.test(msg)) return 'ورود منقضی شده است. در بخش اتصال دوباره وارد شو.';
+    if(r.status === 403 || code === '42501') return 'دسترسی رد شد (تنظیمات امنیتی پایگاه داده). متن خطا را برایم بفرست: ' + msg;
+    if(code === '23503') return 'این مسابقه هنوز سؤال یا شرکت‌کننده دارد و با تنظیم فعلی پایگاه داده نمی‌شود حذفش کرد. این را در مرحله‌ی بعد درست می‌کنیم.';
+    if(code === '23514') return 'یکی از مقدارها با قیدهای پایگاه داده نمی‌خواند: ' + msg;
+    return 'خطا' + (r.status ? ' (' + r.status + ')' : '') + (msg ? ': ' + msg : '');
+  }
+
+  var MODE = { live:'مسابقه هم‌زمان کلاسی', practice:'تمرین انفرادی' };
+  // مقدارهای مجاز ستون status در پایگاه داده: waiting / active / finished
+  var STATUS = {
+    waiting:  { label:'در انتظار شروع', next:'active',   btn:'شروع مسابقه' },
+    active:   { label:'در حال اجرا',     next:'finished', btn:'پایان مسابقه' },
+    finished: { label:'پایان یافته',      next:'waiting',  btn:'آماده‌سازی دوباره' }
+  };
+
+  function render(){
+    $('contestCount').textContent = '(' + contests.length + ' مسابقه)';
+    var el = $('contestList');
+    if(!contests.length){ el.innerHTML = '<div class="empty">هنوز مسابقه‌ای نساخته‌ای.</div>'; return; }
+    el.innerHTML = contests.map(function(c){
+      var st = STATUS[c.status] || STATUS.waiting, s = c.settings || {};
+      var date = ''; try{ date = new Date(c.created_at).toLocaleDateString('fa-IR'); }catch(e){}
+      return '<article class="question" data-id="' + esc(c.id) + '">' +
+        '<div class="qhead"><div class="qtitle">' + esc(c.title) + '</div>' +
+        '<span class="points">' + esc(st.label) + '</span></div>' +
+        '<div style="margin:10px 0"><span class="muted">کد ورود:</span> ' +
+        '<span dir="ltr" style="display:inline-block;font-size:30px;font-weight:bold;letter-spacing:6px;color:#4f3b99;font-family:monospace">' + esc(c.code) + '</span></div>' +
+        '<div class="muted">' + esc(MODE[s.mode] || '') + ' · ' + esc(s.seconds || '') + ' ثانیه برای هر سؤال · ' +
+        (s.shuffle_questions ? 'سؤال‌ها تصادفی' : 'سؤال‌ها یکسان') + ' · ' +
+        (s.shuffle_options ? 'گزینه‌ها تصادفی' : 'گزینه‌ها یکسان') + (date ? ' · ' + esc(date) : '') + '</div>' +
+        '<div class="actions"><button class="btn gold" data-act="questions">📝 سؤال‌ها</button>' +
+        '<button class="btn light" data-act="report">📊 نتایج</button>' +
+        '<button class="btn teal" data-act="link">🔗 کپی لینک ورود دانش‌آموز</button>' +
+        '<button class="btn light" data-act="copy">📋 کپی کد</button>' +
+        '<button class="btn teal" data-act="status">' + esc(st.btn) + '</button>' +
+        '<button class="btn danger" data-act="delete">حذف</button></div></article>';
+    }).map(function(html, i){
+      var st = contests[i].settings || {};
+      if(st.game !== 'rise') return html;
+      return html.replace(/<button[^>]*data-act="(questions)"[^>]*>[^<]*<\/button>/g, '')
+        .replace('<button class="btn light" data-act="report">', '<button class="btn gold" data-act="redit">✏️ ویرایش</button><button class="btn light" data-act="report">')
+        .replace('<div class="actions">', '<div class="notice">🎈 بادکنک‌های بالارونده · ' + (st.stages || []).length + ' مرحله · لینک را با دکمه‌ی همین کارت کپی کن.</div><div class="actions">');
+    }).join('');
+  }
+
+  function load(){
+    if(!loggedIn()){ return Promise.resolve(); }
+    say('در حال خواندن مسابقه‌ها...');
+    return C.call('/rest/v1/contests?select=id,title,code,status,settings,created_at&order=created_at.desc', 'GET')
+      .then(function(r){
+        if(!r.ok || !Array.isArray(r.data)){ say(explain(r), 'error'); return; }
+        contests = r.data; render(); say('');
+      }).catch(function(){ say('ارتباط برقرار نشد. اینترنت را بررسی کن.', 'error'); });
+  }
+
+  function create(attempt){
+    attempt = attempt || 1;
+    if(!loggedIn()){ say('اول در بخش اتصال وارد حساب معلم شو.', 'error'); return; }
+    var title = $('cTitle').value.trim();
+    var seconds = parseInt($('cSeconds').value, 10);
+    if(!title){ say('نام مسابقه را بنویس.', 'error'); return; }
+    if(title.length > 80){ say('نام مسابقه حداکثر ۸۰ حرف باشد.', 'error'); return; }
+    if(!(seconds >= 5 && seconds <= 300)){ say('زمان هر سؤال باید بین ۵ تا ۳۰۰ ثانیه باشد.', 'error'); return; }
+    var btn = $('createContestBtn'); btn.disabled = true;
+    var body = {
+      title: title, code: genCode(), status: 'waiting',
+      settings: { mode: $('cMode').value, seconds: seconds,
+                  shuffle_questions: $('cShuffleQ').value === 'yes',
+                  shuffle_options: $('cShuffleO').value === 'yes' }
+    };
+    return C.call('/rest/v1/contests', 'POST', body, { 'Prefer':'return=representation' }).then(function(r){
+      if(r.status === 409 && r.data && r.data.code === '23505' && attempt < 5){
+        return create(attempt + 1);
+      }
+      if(!r.ok || !Array.isArray(r.data) || !r.data.length){ say(explain(r), 'error'); return; }
+      contests.unshift(r.data[0]); render();
+      $('cTitle').value = '';
+      say('✅ مسابقه ساخته شد. کد ورود: ' + r.data[0].code, 'ok');
+    }).catch(function(){ say('ارتباط برقرار نشد. اینترنت را بررسی کن.', 'error'); })
+      .then(function(){ btn.disabled = false; });
+  }
+
+  function findContest(id){ return contests.filter(function(c){ return c.id === id; })[0]; }
+
+  function setStatus(c){
+    var next = (STATUS[c.status] || STATUS.waiting).next;
+    C.call('/rest/v1/contests?id=eq.' + encodeURIComponent(c.id), 'PATCH', { status: next }, { 'Prefer':'return=representation' })
+      .then(function(r){
+        if(!r.ok || !Array.isArray(r.data) || !r.data.length){ say(r.ok ? 'تغییر اعمال نشد.' : explain(r), 'error'); return; }
+        c.status = r.data[0].status; render(); say('✅ وضعیت تغییر کرد.', 'ok');
+      }).catch(function(){ say('ارتباط برقرار نشد.', 'error'); });
+  }
+  function remove(c){
+    if(!confirm('مسابقه «' + c.title + '» حذف شود؟')) return;
+    C.call('/rest/v1/contests?id=eq.' + encodeURIComponent(c.id), 'DELETE', undefined, { 'Prefer':'return=representation' })
+      .then(function(r){
+        if(!r.ok){ say(explain(r), 'error'); return; }
+        if(!Array.isArray(r.data) || !r.data.length){ say('حذف انجام نشد.', 'error'); return; }
+        contests = contests.filter(function(x){ return x.id !== c.id; }); render(); say('مسابقه حذف شد.', 'ok');
+      }).catch(function(){ say('ارتباط برقرار نشد.', 'error'); });
+  }
+  function copy(c){
+    var done = function(){ say('کد ' + c.code + ' کپی شد.', 'ok'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(c.code).then(done, function(){ say('کپی نشد. کد: ' + c.code, 'error'); });
+    } else { say('کد ورود: ' + c.code); }
+  }
+
+  /* ---------- لینک ورود دانش‌آموز ---------- */
+  var WHEEL_SETTINGS_KEY = 'classplay_wheel_settings_v1';
+  var DEFAULT_WHEEL = { enabled:true, threshold:80, prizes:['یک ستارهٔ طلایی','نشان افتخار','انتخاب بازی کوتاه کلاس','یک امتیاز تشویقی','آفرین! قهرمان شدی','جایزهٔ غافلگیرکننده'] };
+  function getWheelSettings(){
+    try{var x=JSON.parse(localStorage.getItem(WHEEL_SETTINGS_KEY)||'null');if(x&&Array.isArray(x.prizes))return x;}catch(e){}
+    return DEFAULT_WHEEL;
+  }
+  function initWheelSettings(){
+    var w=getWheelSettings();
+    var th=document.getElementById('wheelThreshold'), en=document.getElementById('wheelEnabled'), pr=document.getElementById('wheelPrizes');
+    if(!th||!en||!pr)return;
+    th.value=(w.threshold===undefined?80:w.threshold);en.value=w.enabled===false?'no':'yes';pr.value=(Array.isArray(w.prizes)?w.prizes:DEFAULT_WHEEL.prizes).join('\n');
+    var save=document.getElementById('saveWheelSettings');
+    save.addEventListener('click',function(){
+      var prizes=pr.value.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean).slice(0,12);
+      var threshold=Math.max(0,Math.min(1000,parseInt(th.value,10)||0));
+      if(en.value==='yes' && prizes.length<2){alert('برای گردونه حداقل دو جایزه بنویس.');return;}
+      if(prizes.some(function(x){return x.length>50;})){alert('متن هر جایزه حداکثر ۵۰ نویسه باشد.');return;}
+      var cfg={enabled:en.value==='yes',threshold:threshold,prizes:prizes};
+      try{localStorage.setItem(WHEEL_SETTINGS_KEY,JSON.stringify(cfg));document.getElementById('wheelSettingsStatus').textContent='تنظیمات گردونه ذخیره شد. از این به بعد لینک‌های جدید با همین تنظیمات ساخته می‌شوند.';}
+      catch(e){document.getElementById('wheelSettingsStatus').textContent='ذخیره نشد؛ فضای ذخیره‌سازی مرورگر در دسترس نیست.';}
+    });
+  }
+  initWheelSettings();
+
+  var BASE_KEY = 'classplay_student_base_v1';
+  function studentBase(){
+    var v = ($('studentBase').value || '').trim();
+    if(!v) return { error:'اول آدرس صفحه‌ی دانش‌آموز را در کادر بالا بنویس (بعد از قرار دادن آن روی اینترنت).' };
+    if(!/^https:\/\//i.test(v)) return { error:'آدرس صفحه‌ی دانش‌آموز باید با https شروع شود.' };
+    return { base: v.split('#')[0] };
+  }
+  function buildLink(base, c){
+    // پیکربندی و کلید عمومی فقط در fragment قرار می‌گیرند و به سرور میزبان ارسال نمی‌شوند.
+    var link=base + '#u=' + encodeURIComponent(C.state.url) + '&k=' + encodeURIComponent(C.state.key) + '&c=' + encodeURIComponent(c.code);
+    // مسابقه‌ی بادکنکی صفحه‌ی خودش را دارد و گردونه‌اش در سرور است
+    if((c.settings||{}).game==='rise') return link.replace(base, base.replace(/index\.html$/,'').replace(/\/?$/,'/')+'rise.html');
+    var w=getWheelSettings();
+    if(w.enabled!==false && Array.isArray(w.prizes) && w.prizes.length>=2){
+      var prizes=w.prizes.filter(function(x){return typeof x==='string'&&x.trim();}).map(function(x){return x.trim().slice(0,50);}).slice(0,12);
+      if(prizes.length>=2) link+='&t='+encodeURIComponent(String(Math.max(0,Math.min(1000,Number(w.threshold)||80))))+'&w='+encodeURIComponent(JSON.stringify(prizes));
+    }
+    return link;
+  }
+  function fallbackCopyText(value){
+    var area=document.createElement('textarea');
+    area.value=value; area.setAttribute('readonly','');
+    area.style.position='fixed'; area.style.left='-9999px'; area.style.top='0';
+    document.body.appendChild(area); area.focus(); area.select(); area.setSelectionRange(0, area.value.length);
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(area); return ok;
+  }
+  function copyLink(c){
+    var b = studentBase();
+    if(b.error){ say(b.error, 'error'); return; }
+    try{ localStorage.setItem(BASE_KEY, b.base); }catch(e){}
+    var link = buildLink(b.base, c);
+    var done = function(){ say('✅ لینک ورود کپی شد. آن را برای دانش‌آموزان بفرست؛ فقط باید اسم خودشان را بنویسند.', 'ok'); };
+    var failed = function(){
+      if(fallbackCopyText(link)) done();
+      else say('کپی خودکار انجام نشد. لینک کامل زیر را انتخاب و کپی کن: ' + link, 'error');
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done, failed);
+    } else { failed(); }
+  }
+
+  /* ---------- گزارش نتایج معلم ---------- */
+  var reportContest = null, reportRows = [], reportQuestions = [];
+  function reportSay(msg, bad){ $('reportStatus').textContent = msg || ''; $('reportStatus').style.color = bad ? '#a52c50' : ''; }
+  function duration(ms){ if(ms === null || ms === undefined || ms === '') return '—'; var n=Math.max(0,Number(ms)); return n>=60000 ? Math.floor(n/60000)+' دقیقه و '+Math.round((n%60000)/1000)+' ثانیه' : (n/1000).toFixed(1)+' ثانیه'; }
+  function showReport(c){
+    reportContest=c; $('contestsHome').classList.add('hidden'); $('questionsView').classList.add('hidden'); $('reportView').classList.remove('hidden');
+    $('reportTitle').textContent=c.title; $('reportMeta').textContent='کد مسابقه: '+c.code+' · وضعیت: '+((STATUS[c.status]||STATUS.waiting).label);
+    loadReport();
+  }
+  function loadReport(){
+    if(!reportContest || !loggedIn()) return;
+    reportSay('در حال دریافت نتایج از پایگاه داده...'); $('reportContent').innerHTML='';
+    var cid=encodeURIComponent(reportContest.id);
+    Promise.all([
+      C.call('/rest/v1/participants?select=id,student_name,joined_at&contest_id=eq.'+cid+'&order=joined_at.asc','GET'),
+      C.call('/rest/v1/questions?select=id,prompt,options,correct_option_index,points,position&contest_id=eq.'+cid+'&order=position.asc,created_at.asc','GET'),
+      C.call('/rest/v1/responses?select=id,participant_id,question_id,selected_option_index,is_correct,attempt_count,response_time_ms,points_earned,answered_at&order=answered_at.asc','GET')
+    ]).then(function(rs){
+      for(var i=0;i<rs.length;i++) if(!rs[i].ok || !Array.isArray(rs[i].data)) throw new Error('خواندن یکی از جدول‌ها ناموفق بود (کد '+rs[i].status+'). '+((rs[i].data&& (rs[i].data.message||rs[i].data.details))||''));
+      var ps=rs[0].data, qs=rs[1].data, all=rs[2].data;
+      var qids={}; qs.forEach(function(q){qids[q.id]=true;});
+      var valid=all.filter(function(r){return qids[r.question_id] && ps.some(function(p){return p.id===r.participant_id;});});
+      reportQuestions=qs;
+      reportRows=ps.map(function(p){var rr=valid.filter(function(r){return r.participant_id===p.id;});var score=rr.reduce(function(a,r){return a+(Number(r.points_earned)||0);},0);var correct=rr.filter(function(r){return r.is_correct;}).length;var done=rr.length;var ms=rr.reduce(function(a,r){return a+(Number(r.response_time_ms)||0);},0);return {p:p,responses:rr,score:score,correct:correct,done:done,ms:ms};}).sort(function(a,b){return b.score-a.score || b.correct-a.correct || a.ms-b.ms;});
+      renderReport(); reportSay(ps.length+' دانش‌آموز و '+qs.length+' سؤال بررسی شد.');
+    }).catch(function(e){reportSay('خطا در دریافت گزارش: '+e.message+' اگر دسترسی رد شده، عکس خطا را برایم بفرست.',true);});
+  }
+  function renderReport(){
+    var el=$('reportContent');
+    if(!reportRows.length){el.innerHTML='<div class="empty">هنوز دانش‌آموزی وارد این مسابقه نشده است.</div>';return;}
+    var total=reportQuestions.length;
+    var html='<div class="notice">شرکت‌کنندگان: '+reportRows.length+' نفر · تعداد سؤال‌ها: '+total+' · امتیازها از پاسخ‌های ثبت‌شده محاسبه شده‌اند.</div>';
+    html+='<div style="overflow-x:auto"><table class="report-table"><thead><tr><th>رتبه</th><th>نام دانش‌آموز</th><th>امتیاز</th><th>پاسخ درست</th><th>پاسخ ثبت‌شده</th><th>زمان پاسخ‌ها</th><th>مدیریت</th></tr></thead><tbody>';
+    reportRows.forEach(function(x,i){html+='<tr><td>'+(i+1)+'</td><td>'+esc(x.p.student_name)+'</td><td><b>'+x.score+'</b></td><td>'+x.correct+' از '+total+'</td><td>'+x.done+' از '+total+'</td><td>'+duration(x.ms*1)+'</td><td><button class="btn danger" type="button" data-delete-participant="'+esc(x.p.id)+'">حذف</button></td></tr>';});
+    html+='</tbody></table></div><h3>جزئیات پاسخ‌ها</h3>';
+    reportRows.forEach(function(x,i){
+      html+='<details class="report-detail"><summary>'+(i+1)+'. '+esc(x.p.student_name)+' — '+x.score+' امتیاز</summary>';
+      reportQuestions.forEach(function(q,j){var r=x.responses.filter(function(z){return z.question_id===q.id;})[0];var opts=Array.isArray(q.options)?q.options:[];var chosen=r&&r.selected_option_index!==null&&r.selected_option_index!==undefined?opts[Number(r.selected_option_index)]:'بدون پاسخ';var correct=opts[Number(q.correct_option_index)];
+        html+='<div class="question"><div class="qtitle">'+(j+1)+'. '+esc(q.prompt)+'</div>';
+        if(r){html+='<div class="'+(r.is_correct?'report-good':'report-bad')+'">'+(r.is_correct?'پاسخ درست':'پاسخ نادرست / پایان تلاش')+'</div><div class="muted">پاسخ دانش‌آموز: '+esc(chosen)+' · پاسخ صحیح: '+esc(correct)+' · تلاش: '+r.attempt_count+' · امتیاز: '+r.points_earned+' · زمان: '+duration(r.response_time_ms)+'</div>';}
+        else html+='<div class="muted">دانش‌آموز برای این سؤال پاسخی ثبت نکرده است. · پاسخ صحیح: '+esc(correct)+'</div>';
+        html+='</div>';
+      }); html+='</details>';
+    });
+    el.innerHTML=html;
+  }
+  function exportReportCsv(){
+    if(!reportRows.length){reportSay('هنوز داده‌ای برای خروجی گرفتن وجود ندارد.',true);return;}
+    var rows=[['رتبه','نام دانش‌آموز','امتیاز','پاسخ درست','تعداد پاسخ ثبت‌شده','تعداد سؤال','مجموع زمان پاسخ (میلی‌ثانیه)']];
+    reportRows.forEach(function(x,i){rows.push([i+1,x.p.student_name,x.score,x.correct,x.done,reportQuestions.length,x.ms]);});
+    var csv='\ufeff'+rows.map(function(r){return r.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
+    var blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ClassPlay-report-'+reportContest.code+'.csv';a.click();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  }
+  $('reportContent').addEventListener('click',function(e){
+    var b=e.target.closest ? e.target.closest('button[data-delete-participant]') : null;
+    if(!b) return;
+    var pid=b.getAttribute('data-delete-participant');
+    var row=reportRows.filter(function(x){return x.p.id===pid;})[0];
+    if(!row) return;
+    if(!confirm('شرکت‌کننده «'+row.p.student_name+'» حذف شود؟ تمام پاسخ‌ها و امتیازهای ثبت‌شدهٔ او نیز برای همیشه حذف می‌شوند.')) return;
+    b.disabled=true; b.textContent='در حال حذف...';
+    C.call('/rest/v1/rpc/cp_delete_participant','POST',{p_participant_id:pid}).then(function(r){
+      if(!r.ok) throw new Error('حذف انجام نشد (کد '+r.status+'). '+((r.data&&(r.data.message||r.data.details||r.data.error))||'ابتدا باید کد SQL حذف امن را در Supabase اجرا کنی.'));
+      if(r.data && r.data.ok===false) throw new Error(r.data.error==='not_found_or_forbidden'?'شرکت‌کننده پیدا نشد یا اجازهٔ حذف آن را نداری.':'درخواست حذف تأیید نشد.');
+      reportSay('شرکت‌کننده و پاسخ‌هایش حذف شدند.');
+      loadReport();
+    }).catch(function(err){reportSay(err.message,true);b.disabled=false;b.textContent='حذف';});
+  });
+  $('reportBack').addEventListener('click',function(){$('reportView').classList.add('hidden');$('contestsHome').classList.remove('hidden');});
+  $('reportReload').addEventListener('click',loadReport); $('reportCsv').addEventListener('click',exportReportCsv);
+
+  function updateLock(){
+    var ok = loggedIn();
+    $('contestsLocked').classList.toggle('hidden', ok);
+    $('contestsArea').classList.toggle('hidden', !ok);
+  }
+
+  $('createContestBtn').addEventListener('click', function(){ create(1); });
+  $('reloadContestsBtn').addEventListener('click', load);
+  $('contestList').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-act]') : null;
+    if(!b) return;
+    var card = b.closest('[data-id]'), c = card && findContest(card.getAttribute('data-id'));
+    if(!c) return;
+    var act = b.getAttribute('data-act');
+    if(act === 'copy') copy(c); else if(act === 'status') setStatus(c); else if(act === 'delete') remove(c);
+    else if(act === 'questions' && window.ClassPlayQuestions) window.ClassPlayQuestions.open(c);
+    else if(act === 'report') showReport(c);
+    else if(act === 'link') copyLink(c);
+  });
+  C.onAuthChange(function(inNow){
+    updateLock();
+    if(inNow) load(); else { contests = []; render(); say(''); }
+  });
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click', function(){ if(b.getAttribute('data-tab') === 'contests'){ updateLock(); if(loggedIn()) load(); } });
+  });
+  try{ $('studentBase').value = localStorage.getItem(BASE_KEY) || ''; }catch(e){}
+  updateLock(); render();
+})();
+</script>
+<script>
+/* ClassPlay v3.3 — سؤال‌های هر مسابقه (ساخت، ویرایش، حذف، وارد کردن از بانک محلی) */
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var C = window.ClassPlayCloud;
+  var cur = null;          // مسابقه‌ی باز
+  var items = [];          // سؤال‌های همین مسابقه
+  var editingId = null;
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function say(msg, type){
+    var el = $('qcStatus');
+    el.textContent = msg;
+    el.style.color = type === 'error' ? '#a52c50' : type === 'ok' ? '#176d5a' : '';
+  }
+  function explain(r){
+    var d = r.data || {}, code = String(d.code || ''), msg = String(d.message || '');
+    if(r.status === 401 || /jwt/i.test(msg)) return 'ورود منقضی شده است. در بخش اتصال دوباره وارد شو.';
+    if(r.status === 403 || code === '42501') return 'دسترسی رد شد (تنظیمات امنیتی پایگاه داده). متن خطا را برایم بفرست: ' + msg;
+    if(code === '23514' || code === '23502' || code === '23503' || code === '22P02')
+      return 'پایگاه داده این مقدار را نپذیرفت. متن کامل خطا را برایم بفرست: ' + msg;
+    return 'خطا' + (r.status ? ' (' + r.status + ')' : '') + (msg ? ': ' + msg : '');
+  }
+  function netErr(){ say('ارتباط برقرار نشد. اینترنت را بررسی کن.', 'error'); }
+
+  function defaultSeconds(){
+    var s = cur && cur.settings && Number(cur.settings.seconds);
+    return s >= 5 && s <= 300 ? s : 30;
+  }
+
+  function render(){
+    $('qcCount').textContent = '(' + items.length + ' سؤال)';
+    var el = $('qcList');
+    if(!items.length){ el.innerHTML = '<div class="empty">هنوز سؤالی برای این مسابقه نداری.</div>'; return; }
+    el.innerHTML = items.map(function(q, i){
+      var opts = Array.isArray(q.options) ? q.options : [];
+      return '<article class="question" data-id="' + esc(q.id) + '">' +
+        '<div class="qhead"><div class="qtitle">' + (i + 1) + '. ' + esc(q.prompt) + '</div>' +
+        '<span class="points">' + esc(q.points) + ' امتیاز · ' + esc(q.time_limit_seconds || '') + ' ثانیه</span></div>' +
+        '<div class="opts">' + opts.map(function(o, j){
+          var ok = j === q.correct_option_index;
+          return '<div class="' + (ok ? 'correct' : '') + '">' + (j + 1) + ') ' + esc(o) + (ok ? ' ✓' : '') + '</div>';
+        }).join('') + '</div>' +
+        '<div class="actions"><button class="btn light" data-act="edit">ویرایش</button>' +
+        '<button class="btn danger" data-act="delete">حذف</button></div></article>';
+    }).join('');
+  }
+
+  function load(){
+    say('در حال خواندن سؤال‌ها...');
+    return C.call('/rest/v1/questions?select=id,prompt,options,correct_option_index,points,time_limit_seconds,position' +
+        '&contest_id=eq.' + encodeURIComponent(cur.id) + '&order=position.asc,created_at.asc', 'GET')
+      .then(function(r){
+        if(!r.ok || !Array.isArray(r.data)){ say(explain(r), 'error'); return; }
+        items = r.data; render(); say('');
+      }).catch(netErr);
+  }
+
+  function nextPosition(){
+    var m = 0; items.forEach(function(q){ if(Number(q.position) > m) m = Number(q.position); });
+    return m + 1;
+  }
+
+  function clearForm(){
+    editingId = null;
+    ['qcText','qcO0','qcO1','qcO2','qcO3'].forEach(function(id){ $(id).value = ''; });
+    $('qcCorrect').value = '0'; $('qcPoints').value = '10'; $('qcTime').value = String(defaultSeconds());
+    $('qcSave').textContent = '＋ افزودن سؤال';
+    $('qcCancel').classList.add('hidden');
+  }
+
+  function readForm(){
+    var text = $('qcText').value.trim();
+    var opts = [0,1,2,3].map(function(i){ return $('qcO' + i).value.trim(); });
+    var points = parseInt($('qcPoints').value, 10), time = parseInt($('qcTime').value, 10);
+    if(!text){ return { error:'متن سؤال را بنویس.' }; }
+    if(text.length > 500){ return { error:'متن سؤال حداکثر ۵۰۰ حرف باشد.' }; }
+    if(opts.some(function(o){ return !o; })){ return { error:'هر چهار گزینه را کامل کن.' }; }
+    if(opts.some(function(o){ return o.length > 120; })){ return { error:'هر گزینه حداکثر ۱۲۰ حرف باشد.' }; }
+    var low = opts.map(function(o){ return o.toLowerCase(); });
+    if(low.some(function(o, i){ return low.indexOf(o) !== i; })){ return { error:'گزینه‌ها نباید تکراری باشند.' }; }
+    if(!(points >= 1 && points <= 1000)){ return { error:'امتیاز باید بین ۱ تا ۱۰۰۰ باشد.' }; }
+    if(!(time >= 5 && time <= 300)){ return { error:'زمان باید بین ۵ تا ۳۰۰ ثانیه باشد.' }; }
+    return { prompt:text, options:opts, correct_option_index:parseInt($('qcCorrect').value, 10), points:points, time_limit_seconds:time };
+  }
+
+  function save(){
+    var f = readForm();
+    if(f.error){ say(f.error, 'error'); return; }
+    var btn = $('qcSave'); btn.disabled = true;
+    var req;
+    if(editingId){
+      req = C.call('/rest/v1/questions?id=eq.' + encodeURIComponent(editingId), 'PATCH', f, { 'Prefer':'return=representation' })
+        .then(function(r){
+          if(!r.ok || !Array.isArray(r.data) || !r.data.length){ say(r.ok ? 'تغییر اعمال نشد.' : explain(r), 'error'); return; }
+          items = items.map(function(q){ return q.id === editingId ? r.data[0] : q; });
+          render(); clearForm(); say('✅ سؤال ویرایش شد.', 'ok');
+        });
+    } else {
+      f.contest_id = cur.id; f.position = nextPosition();
+      req = C.call('/rest/v1/questions', 'POST', f, { 'Prefer':'return=representation' })
+        .then(function(r){
+          if(!r.ok || !Array.isArray(r.data) || !r.data.length){ say(explain(r), 'error'); return; }
+          items.push(r.data[0]); render(); clearForm(); say('✅ سؤال اضافه شد.', 'ok');
+        });
+    }
+    req.catch(netErr).then(function(){ btn.disabled = false; });
+  }
+
+  function startEdit(q){
+    editingId = q.id;
+    $('qcText').value = q.prompt;
+    (q.options || []).forEach(function(v, j){ $('qcO' + j).value = v; });
+    $('qcCorrect').value = String(q.correct_option_index);
+    $('qcPoints').value = String(q.points);
+    $('qcTime').value = String(q.time_limit_seconds || defaultSeconds());
+    $('qcSave').textContent = 'ذخیره ویرایش';
+    $('qcCancel').classList.remove('hidden');
+    say('در حال ویرایش سؤال. بعد از تغییر، «ذخیره ویرایش» را بزن.');
+    try{ $('qcText').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+  }
+
+  function remove(q){
+    if(!confirm('این سؤال حذف شود؟')) return;
+    C.call('/rest/v1/questions?id=eq.' + encodeURIComponent(q.id), 'DELETE', undefined, { 'Prefer':'return=representation' })
+      .then(function(r){
+        if(!r.ok){ say(explain(r), 'error'); return; }
+        if(!Array.isArray(r.data) || !r.data.length){ say('حذف انجام نشد.', 'error'); return; }
+        items = items.filter(function(x){ return x.id !== q.id; });
+        if(editingId === q.id) clearForm();
+        render(); say('سؤال حذف شد.', 'ok');
+      }).catch(netErr);
+  }
+
+  /* ---------- وارد کردن از بانک محلی نسخه ۲ ---------- */
+  function localBank(){
+    var b = null;
+    try{ if(typeof bank !== 'undefined' && Array.isArray(bank)) b = bank; }catch(e){}
+    if(!b){ try{ b = JSON.parse(localStorage.getItem('classplay_bank_v2') || 'null'); }catch(e){} }
+    return Array.isArray(b) ? b : [];
+  }
+  function importLocal(){
+    var src = localBank(), good = [], skipped = 0, pos = nextPosition();
+    src.forEach(function(q){
+      var opts = q && Array.isArray(q.options) ? q.options.map(function(o){ return String(o == null ? '' : o).trim(); }) : [];
+      var low = opts.map(function(o){ return o.toLowerCase(); });
+      var correct = q ? Number(q.correct) : NaN;
+      var text = q && q.text ? String(q.text).trim() : '';
+      var points = Math.max(1, parseInt(q && q.points, 10) || 10);
+      var ok = text && text.length <= 500 && opts.length === 4 && opts.every(function(o){ return o && o.length <= 120; }) &&
+               low.every(function(o, i){ return low.indexOf(o) === i; }) &&
+               Number.isInteger(correct) && correct >= 0 && correct <= 3 && points <= 1000;
+      if(!ok){ skipped++; return; }
+      good.push({ contest_id:cur.id, prompt:text, options:opts, correct_option_index:correct, points:points,
+                  time_limit_seconds:defaultSeconds(), position:pos++ });
+    });
+    if(!good.length){ say('سؤال قابل‌استفاده‌ای در بانک محلی پیدا نشد.', 'error'); return; }
+    if(!confirm(good.length + ' سؤال از بانک محلی به این مسابقه اضافه شود؟' + (skipped ? ' (' + skipped + ' سؤال نامعتبر نادیده گرفته می‌شود.)' : ''))) return;
+    var btn = $('qcImport'); btn.disabled = true;
+    C.call('/rest/v1/questions', 'POST', good, { 'Prefer':'return=representation' }).then(function(r){
+      if(!r.ok || !Array.isArray(r.data)){ say(explain(r), 'error'); return; }
+      items = items.concat(r.data); render();
+      say('✅ ' + r.data.length + ' سؤال اضافه شد.' + (skipped ? ' ' + skipped + ' سؤال نامعتبر نادیده گرفته شد.' : ''), 'ok');
+    }).catch(netErr).then(function(){ btn.disabled = false; });
+  }
+
+  /* ---------- باز و بسته کردن نما ---------- */
+  function open(contest){
+    cur = contest; items = []; clearForm(); render();
+    $('qcTitle').textContent = contest.title;
+    $('qcCode').textContent = contest.code;
+    $('contestsHome').classList.add('hidden');
+    $('questionsView').classList.remove('hidden');
+    load();
+  }
+  function close(){
+    cur = null; items = []; editingId = null; say('');
+    $('questionsView').classList.add('hidden');
+    $('contestsHome').classList.remove('hidden');
+  }
+
+  $('qcSave').addEventListener('click', save);
+  $('qcCancel').addEventListener('click', function(){ clearForm(); say(''); });
+  $('qcImport').addEventListener('click', importLocal);
+  $('qcBack').addEventListener('click', close);
+  $('qcList').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-act]') : null;
+    if(!b) return;
+    var card = b.closest('[data-id]'), id = card && card.getAttribute('data-id');
+    var q = items.filter(function(x){ return x.id === id; })[0];
+    if(!q) return;
+    if(b.getAttribute('data-act') === 'edit') startEdit(q); else remove(q);
+  });
+  C.onAuthChange(function(inNow){ if(!inNow && cur) close(); });
+
+  window.ClassPlayQuestions = { open: open };
+})();
+</script>
+<script>
+/* ClassPlay — سازنده‌ی مسابقه‌ی «بادکنک‌های بالارونده» (ماژول جدا) */
+(function(){
+  'use strict';
+  var C = window.ClassPlayCloud;
+  var box = document.createElement('details');
+  box.className = 'question'; box.id = 'riseBuilder';
+  function field(label, html){ return '<div class="field full"><label>' + label + '</label>' + html + '</div>'; }
+  box.innerHTML = '<summary class="qtitle">🎈 ساخت مسابقه‌ی بادکنک‌های بالارونده</summary><div class="grid">' +
+    field('نام مسابقه', '<input id="rTitle" maxlength="80">') + '</div><div id="rStages"></div>' +
+    '<button type="button" class="btn light" id="rAdd">➕ مرحله‌ی دیگر</button><div class="grid">' +
+    field('امتیاز هر بادکنک درست', '<input id="rPoints" type="number" min="1" max="100" value="10">') +
+    field('شروع جریمه از مرحله‌ی (خالی = بدون جریمه)', '<input id="rFrom" type="number" min="1" max="6">') +
+    field('مقدار جریمه', '<input id="rPenalty" type="number" min="1" max="100" value="5">') +
+    field('حداقل امتیاز گردونه', '<input id="rMin" type="number" min="0" max="1000" value="80">') +
+    field('جایزه‌ها، هر خط یکی (خالی = بدون گردونه)', '<textarea id="rPrizes" rows="4"></textarea>') +
+    '</div><button type="button" class="btn" id="rCreate">ساخت مسابقه</button><div class="notice" id="rMsg" role="status"></div>';
+  document.getElementById('contestsHome').appendChild(box);
+  var $ = function(id){ return document.getElementById(id); };
+  var list = $('rStages');
+
+  function addStage(){
+    if(list.children.length >= 6) return;
+    var d = document.createElement('fieldset'); d.style.margin = '12px 0';
+    d.innerHTML = '<legend></legend><div class="grid">' +
+      field('دنیا', '<select data-k="theme"><option value="fantasy">دنیای رنگی</option><option value="underwater">زیر آب</option><option value="forest">جنگل جادویی</option></select>') +
+      field('سرعت', '<select data-k="speed"><option value="1">خیلی آرام</option><option value="2" selected>آرام</option><option value="3">متوسط</option><option value="4">تند</option><option value="5">خیلی تند</option></select>') +
+      field('دستور مرحله', '<input data-k="instruction" maxlength="80" placeholder="مثلاً: ترکیب‌های وصفی را بترکان">') +
+      field('عبارت‌های درست (باید ترکانده شوند)، هر خط یکی', '<textarea data-k="good" rows="4"></textarea>') +
+      field('عبارت‌های غلط (نباید ترکانده شوند)، هر خط یکی', '<textarea data-k="bad" rows="4"></textarea>') +
+      '</div><button type="button" class="btn danger">حذف این مرحله</button>';
+    d.querySelector('button').onclick = function(){ if(list.children.length > 1){ d.remove(); number(); } };
+    list.appendChild(d); number(); picker(d);
+  }
+  /* ---------- تصویر پس‌زمینه‌ی هر مرحله ---------- */
+  var uploading = 0, BUCKET = '/storage/v1/object/';
+  function picker(d){
+    var w = document.createElement('div'); w.className = 'field full';
+    w.innerHTML = '<label>تصویر پس‌زمینه‌ی دلخواه (اختیاری)</label><input type="file" accept="image/jpeg,image/png,image/webp">' +
+      '<div class="notice" role="status">بدون تصویر؛ دنیای انتخاب‌شده نمایش داده می‌شود.</div>' +
+      '<div class="bgopts" style="display:none"><div style="width:135px;height:240px;margin:8px auto;border-radius:14px;overflow:hidden;position:relative;background:#cbd"></div>' +
+      '<label>نمایش</label><select data-bg="fit"><option value="cover">پر کردن کل صفحه</option><option value="contain">دیده‌شدن کل تصویر</option></select>' +
+      '<label>جابه‌جایی افقی</label><input type="range" data-bg="x" min="0" max="100" value="50">' +
+      '<label>جابه‌جایی عمودی</label><input type="range" data-bg="y" min="0" max="100" value="50">' +
+      '<label>تیرگی</label><input type="range" data-bg="dim" min="0" max="40" value="10">' +
+      '<button type="button" class="btn light">حذف تصویر و بازگشت به پیش‌فرض</button></div>';
+    d.querySelector('.grid').appendChild(w);
+    var file = w.querySelector('input[type=file]'), note = w.querySelector('.notice'), opts = w.querySelector('.bgopts'), view = opts.firstChild;
+    var f = function(k){ return opts.querySelector('[data-bg="' + k + '"]'); };
+    function draw(){
+      if(!d.bgUrl) return;
+      view.style.background = 'url("' + d.bgUrl + '") ' + f('x').value + '% ' + f('y').value + '%/' + f('fit').value + ' no-repeat';
+      view.style.boxShadow = 'inset 0 0 0 300px rgba(0,0,0,' + f('dim').value / 100 + ')';
+    }
+    d.setBg = function(bg){
+      d.bgUrl = bg ? bg.url : null;
+      ['fit','x','y','dim'].forEach(function(k){ if(bg && bg[k] != null) f(k).value = bg[k]; });
+      opts.style.display = bg ? '' : 'none';
+      note.textContent = bg ? 'تصویر انتخاب شده است.' : 'بدون تصویر؛ دنیای انتخاب‌شده نمایش داده می‌شود.';
+      if(!bg) file.value = '';
+      draw();
+    };
+    d.background = function(theme){
+      if(!d.bgUrl) return { type: 'preset', preset: theme };
+      return { type: 'image', preset: theme, url: d.bgUrl, fit: f('fit').value,
+               x: Number(f('x').value), y: Number(f('y').value), dim: Number(f('dim').value) };
+    };
+    opts.addEventListener('input', draw);
+    opts.querySelector('button').onclick = function(){ d.setBg(null); };
+    file.onchange = function(){
+      if(!file.files[0]) return;
+      if(!C.state.session){ note.textContent = 'اول وارد حساب معلم شو.'; return; }
+      uploading++; note.textContent = 'در حال آماده‌سازی و آپلود...';
+      shrink(file.files[0]).then(upload).then(function(url){ d.setBg({ url: url }); })
+        .catch(function(){ note.textContent = 'آپلود نشد. تصویر دیگری انتخاب کن یا اینترنت و فضای فایل را بررسی کن.'; })
+        .then(function(){ uploading--; });
+    };
+  }
+  // کوچک‌کردن در مرورگر معلم: حداکثر ۱۰۸۰×۱۹۲۰
+  function shrink(file){
+    return new Promise(function(ok, fail){
+      var img = new Image(), src = URL.createObjectURL(file);
+      img.onerror = fail;
+      img.onload = function(){
+        var k = Math.min(1, 1080 / img.width, 1920 / img.height), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(src);
+        var out = function(type){ c.toBlob(function(b){
+          if(b && b.type === type && b.size <= 1048576) return ok(b);
+          if(type === 'image/webp') return out('image/jpeg');
+          fail(); }, type, 0.8); };
+        out('image/webp');
+      };
+      img.src = src;
+    });
+  }
+  function upload(blob){
+    // call اول نشست را تازه می‌کند و شناسه‌ی معلم را می‌دهد
+    return C.call('/auth/v1/user', 'GET').then(function(r){
+      if(!r.ok) throw new Error('auth');
+      var path = r.data.id + '/' + Date.now() + '-' + random(1000000) + (blob.type === 'image/webp' ? '.webp' : '.jpg');
+      return fetch(C.state.url + BUCKET + 'backgrounds/' + path, { method: 'POST', body: blob,
+        headers: { 'apikey': C.state.key, 'Authorization': 'Bearer ' + C.state.session.access_token, 'Content-Type': blob.type } })
+        .then(function(res){ if(!res.ok) throw new Error('upload'); return C.state.url + BUCKET + 'public/backgrounds/' + path; });
+    });
+  }
+  // فقط تصویری پاک می‌شود که هیچ مسابقه‌ای از آن استفاده نمی‌کند
+  function cleanup(urls){
+    if(!urls.length) return;
+    get('/rest/v1/contests?select=settings').then(function(all){
+      var used = JSON.stringify(all);
+      urls.forEach(function(u){
+        if(used.indexOf(u) < 0) C.call(BUCKET + 'backgrounds/' + u.split('/public/backgrounds/')[1], 'DELETE');
+      });
+    }).catch(function(){});
+  }
+
+  function number(){ Array.prototype.forEach.call(list.children, function(d, i){ d.querySelector('legend').textContent = 'مرحله‌ی ' + (i + 1); }); }
+  function lines(t){ return t.split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean); }
+  function random(n){ var a = new Uint32Array(1); window.crypto.getRandomValues(a); return a[0] % n; }
+  function shuffle(a){ for(var i = a.length - 1; i > 0; i--){ var j = random(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function say(t){ $('rMsg').textContent = t; }
+
+  function read(){
+    var title = $('rTitle').value.trim(), points = parseInt($('rPoints').value, 10);
+    if(!title) return 'نام مسابقه را بنویس.';
+    if(!(points >= 1 && points <= 100)) return 'امتیاز هر بادکنک باید ۱ تا ۱۰۰ باشد.';
+    var stages = [], rows = [];
+    for(var i = 0; i < list.children.length; i++){
+      var get = function(k){ return list.children[i].querySelector('[data-k="' + k + '"]').value; };
+      var ins = get('instruction').trim(), good = lines(get('good')), bad = lines(get('bad'));
+      var all = good.map(function(t){ return [t, 0]; }).concat(bad.map(function(t){ return [t, 1]; }));
+      var where = 'مرحله‌ی ' + (i + 1) + ': ';
+      if(!ins) return where + 'دستور مرحله را بنویس.';
+      if(!good.length) return where + 'حداقل یک عبارت درست بنویس.';
+      if(all.length > 15) return where + 'حداکثر ۱۵ عبارت.';
+      if(all.some(function(p){ return p[0].length > 40; })) return where + 'هر عبارت حداکثر ۴۰ حرف باشد.';
+      stages.push({ theme: get('theme'), speed: Number(get('speed')), instruction: ins, count: all.length,
+                    background: list.children[i].background(get('theme')) });
+      shuffle(all).forEach(function(p){ rows.push({ prompt: p[0], options: ['بترکان', 'رها کن'],
+        correct_option_index: p[1], points: points, position: rows.length + 1 }); });
+    }
+    var settings = { game: 'rise', mode: 'live', seconds: 30, stages: stages };
+    var from = parseInt($('rFrom').value, 10), pen = parseInt($('rPenalty').value, 10);
+    if($('rFrom').value !== ''){
+      if(!(from >= 1 && from <= stages.length)) return 'مرحله‌ی شروع جریمه باید یکی از مرحله‌ها باشد.';
+      if(!(pen >= 1 && pen <= 100)) return 'جریمه باید ۱ تا ۱۰۰ باشد.';
+      settings.penalty_from_stage = from; settings.penalty_points = pen;
+    }
+    var prizes = lines($('rPrizes').value);
+    if(prizes.length){
+      var min = parseInt($('rMin').value, 10);
+      if(prizes.length < 2 || prizes.length > 12) return 'گردونه ۲ تا ۱۲ جایزه می‌خواهد.';
+      if(prizes.some(function(p){ return p.length > 50; })) return 'هر جایزه حداکثر ۵۰ حرف باشد.';
+      if(!(min >= 0 && min <= 1000)) return 'حداقل امتیاز گردونه درست نیست.';
+      settings.wheel = { min_score: min, prizes: prizes };
+    }
+    return { title: title, settings: settings, rows: rows };
+  }
+
+  /* ---------- ویرایش ---------- */
+  var editing = null; // { contest, oldIds, locked }
+  var cancel = document.createElement('button');
+  cancel.type = 'button'; cancel.className = 'btn light'; cancel.textContent = 'انصراف از ویرایش'; cancel.style.display = 'none';
+  $('rCreate').after(cancel);
+  cancel.onclick = function(){ reset(); say(''); };
+  function reset(){
+    editing = null; cancel.style.display = 'none'; $('rCreate').textContent = 'ساخت مسابقه';
+    ['rTitle','rFrom','rPrizes'].forEach(function(id){ $(id).value = ''; });
+    $('rPoints').value = 10; $('rPenalty').value = 5; $('rMin').value = 80;
+    list.textContent = ''; addStage();
+  }
+  function get(path){
+    return C.call(path, 'GET').then(function(r){ if(!r.ok || !Array.isArray(r.data)) throw new Error('read'); return r.data; });
+  }
+  function answered(id){
+    return get('/rest/v1/participants?select=id,responses(id)&contest_id=eq.' + id)
+      .then(function(a){ return a.some(function(p){ return p.responses && p.responses.length; }); });
+  }
+  function edit(id){
+    var eid = encodeURIComponent(id);
+    box.open = true; say('در حال خواندن...'); box.scrollIntoView();
+    Promise.all([
+      get('/rest/v1/contests?select=id,title,code,status,settings&id=eq.' + eid),
+      get('/rest/v1/questions?select=id,prompt,correct_option_index,points&contest_id=eq.' + eid + '&order=position.asc,created_at.asc'),
+      answered(eid)
+    ]).then(function(a){
+      var c = a[0][0], qs = a[1], st = c.settings || {}, at = 0;
+      reset();
+      editing = { contest: c, oldIds: qs.map(function(q){ return q.id; }), locked: a[2], sig: signature(qs, st) };
+      $('rTitle').value = c.title;
+      if(qs.length) $('rPoints').value = qs[0].points;
+      list.textContent = '';
+      (st.stages || []).forEach(function(x){
+        addStage();
+        var d = list.lastElementChild, mine = qs.slice(at, at += x.count);
+        var set = function(k, v){ d.querySelector('[data-k="' + k + '"]').value = v; };
+        var pick = function(n){ return mine.filter(function(q){ return q.correct_option_index === n; }).map(function(q){ return q.prompt; }).join('\n'); };
+        if(x.background && x.background.type === 'image') d.setBg(x.background);
+        set('theme', x.theme); set('speed', x.speed); set('instruction', x.instruction);
+        set('good', pick(0)); set('bad', pick(1));
+      });
+      if(st.penalty_from_stage){ $('rFrom').value = st.penalty_from_stage; $('rPenalty').value = st.penalty_points; }
+      if(st.wheel){ $('rMin').value = st.wheel.min_score; $('rPrizes').value = st.wheel.prizes.join('\n'); }
+      cancel.style.display = '';
+      $('rCreate').textContent = 'ذخیره‌ی تغییرات';
+      say(a[2] ? 'این مسابقه پاسخ ثبت‌شده دارد. تغییر ظاهر و گردونه روی همین مسابقه ذخیره می‌شود؛ تغییر عبارت‌ها، امتیاز یا جریمه مسابقه‌ی جدید می‌سازد.' : 'در حال ویرایش: ' + c.title);
+    }).catch(function(){ say('خواندن مسابقه انجام نشد. دوباره بزن.'); });
+  }
+  // آنچه روی امتیاز و نتایج اثر دارد: عبارت‌ها، امتیازها، مرحله‌بندی و جریمه
+  function signature(rows, st){
+    var at = 0;
+    return JSON.stringify([ (st.stages || []).map(function(x){
+      return rows.slice(at, at += x.count).map(function(q){ return JSON.stringify([q.prompt, q.correct_option_index, q.points]); }).sort();
+    }), rows.length, st.penalty_from_stage || null, st.penalty_points || null ]);
+  }
+  // فقط ظاهر تغییر کرده: عبارت‌ها و پاسخ‌ها دست نمی‌خورند
+  function updateLook(data){
+    var c = editing.contest, eid = encodeURIComponent(c.id), btn = $('rCreate');
+    btn.disabled = true; say('در حال ذخیره...');
+    get('/rest/v1/contests?select=status&id=eq.' + eid).then(function(a){
+      if(a[0].status === 'active') throw new Error('active');
+      return C.call('/rest/v1/contests?id=eq.' + eid, 'PATCH', { title: data.title, settings: data.settings }, { 'Prefer': 'return=representation' });
+    }).then(function(r){
+      if(!r.ok) throw new Error('settings');
+      var now = JSON.stringify(data.settings);
+      cleanup((c.settings.stages || []).map(function(x){ return x.background && x.background.url; })
+        .filter(function(u){ return u && now.indexOf(u) < 0; }));
+      reset(); say('✅ تغییرات ذخیره شد. کد و نتایج مسابقه همان قبلی است.');
+      document.querySelector('.tab[data-tab="contests"]').click();
+    }).catch(function(e){
+      say(e.message === 'active' ? 'مسابقه فعال است. اول آن را پایان بده.' : 'ذخیره نشد. دوباره بزن.');
+    }).then(function(){ btn.disabled = false; });
+  }
+  function update(data){
+    var c = editing.contest, old = editing.oldIds, eid = encodeURIComponent(c.id), btn = $('rCreate');
+    var back = { 'Prefer': 'return=representation' }, fresh = [];
+    function remove(ids){
+      return C.call('/rest/v1/questions?id=in.(' + ids.join(',') + ')', 'DELETE', undefined, back)
+        .then(function(r){ if(!r.ok) throw new Error('delete'); });
+    }
+    btn.disabled = true; say('در حال ذخیره...');
+    // پیش از تغییر دوباره بررسی می‌شود: مسابقه فعال نباشد و پاسخی ثبت نشده باشد
+    Promise.all([get('/rest/v1/contests?select=status&id=eq.' + eid), answered(eid)]).then(function(a){
+      if(a[0][0].status === 'active') throw new Error('active');
+      if(a[1]) throw new Error('answered');
+      data.rows.forEach(function(q){ q.contest_id = c.id; });
+      // اول عبارت‌های جدید ثبت می‌شوند، بعد قبلی‌ها حذف می‌شوند
+      return C.call('/rest/v1/questions', 'POST', data.rows, back);
+    }).then(function(r){
+      if(!r.ok || !Array.isArray(r.data)) throw new Error('save');
+      fresh = r.data.map(function(q){ return q.id; });
+      if(old.length) return remove(old).catch(function(e){ return remove(fresh).then(function(){ throw e; }); });
+    }).then(function(){
+      editing.oldIds = fresh;
+      return C.call('/rest/v1/contests?id=eq.' + eid, 'PATCH', { title: data.title, settings: data.settings }, back);
+    }).then(function(r){
+      if(!r.ok) throw new Error('settings');
+      var now = JSON.stringify(data.settings);
+      cleanup((c.settings.stages || []).map(function(x){ return x.background && x.background.url; })
+        .filter(function(u){ return u && now.indexOf(u) < 0; }));
+      reset(); say('✅ تغییرات ذخیره شد. کد و لینک مسابقه همان قبلی است.');
+      document.querySelector('.tab[data-tab="contests"]').click();
+    }).catch(function(e){
+      say(e.message === 'active' ? 'مسابقه فعال است. اول آن را پایان بده.' :
+          e.message === 'answered' ? 'پاسخ ثبت شده است. دوباره «ویرایش» را بزن تا نسخه‌ی جدید ساخته شود.' :
+          'ذخیره کامل نشد. همین صفحه را نبند و دوباره «ذخیره» را بزن.');
+    }).then(function(){ btn.disabled = false; });
+  }
+  document.getElementById('contestList').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-act="redit"]');
+    if(b) edit(b.closest('[data-id]').getAttribute('data-id'));
+  });
+
+  function create(){
+    if(!C.state.session) return say('اول وارد حساب معلم شو.');
+    if(uploading) return say('صبر کن تا آپلود تصویر تمام شود.');
+    var data = read(); if(typeof data === 'string') return say(data);
+    if(editing && !editing.locked) return update(data);
+    if(editing && signature(data.rows, data.settings) === editing.sig) return updateLook(data);
+    var btn = $('rCreate'), made = null, rep = { 'Prefer': 'return=representation' };
+    btn.disabled = true; say('در حال ساخت...');
+    C.call('/rest/v1/contests', 'POST', { title: data.title, code: String(100000 + random(900000)), status: 'waiting', settings: data.settings }, rep)
+      .then(function(r){
+        if(!r.ok || !r.data || !r.data[0]) throw new Error('contest');
+        made = r.data[0];
+        data.rows.forEach(function(q){ q.contest_id = made.id; });
+        return C.call('/rest/v1/questions', 'POST', data.rows, rep);
+      }).then(function(r){
+        if(!r.ok) throw new Error('questions');
+        reset();
+        say('✅ مسابقه ساخته شد. کد: ' + made.code + ' · ' + data.rows.length + ' بادکنک');
+        document.querySelector('.tab[data-tab="contests"]').click();
+      }).catch(function(){
+        say('ساخته نشد. اینترنت را بررسی کن و دوباره بزن.');
+        // مسابقه‌ی نیمه‌کاره نماند
+        if(made) return C.call('/rest/v1/contests?id=eq.' + encodeURIComponent(made.id), 'DELETE')
+          .catch(function(){ say('ساخته نشد؛ مسابقه‌ی نیمه‌کاره را از فهرست حذف کن.'); });
+      }).then(function(){ btn.disabled = false; });
+  }
+  $('rAdd').onclick = addStage;
+  $('rCreate').onclick = create;
+  addStage();
+})();
+</script><style>body.cp-locked .tabs,body.cp-locked #bank,body.cp-locked #contests,body.cp-locked #settings{display:none!important}</style>
+<script>
+/* پیش از ورود معلم فقط بخش اتصال و ورود دیده می‌شود */
+(function(){
+  function gate(){ var s = window.ClassPlayCloud.state; document.body.classList.toggle('cp-locked', !(s.connected && s.session)); }
+  gate(); setInterval(gate, 300);
+})();
+</script><script>
+/* «مرا به خاطر بسپار»: رمز عبور هرگز ذخیره نمی‌شود؛ فقط نشست ورود و ایمیل */
+(function(){
+  var email = document.getElementById('teacherEmail');
+  var label = document.createElement('label');
+  label.innerHTML = '<input type="checkbox" id="rememberMe" style="width:auto"> مرا در این دستگاه واردشده نگه دار (فقط روی دستگاه شخصی)';
+  document.getElementById('signInBtn').parentNode.before(label);
+  var box = document.getElementById('rememberMe');
+  function read(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  box.checked = read('classplay_remember') === '1';
+  if(box.checked) email.value = read('classplay_email') || '';
+  function sync(){
+    try{
+      var key = 'classplay_session_v3', ses = window.ClassPlayCloud.state.session;
+      if(box.checked){ localStorage.setItem('classplay_remember', '1'); localStorage.setItem('classplay_email', email.value.trim()); }
+      else { localStorage.removeItem('classplay_remember'); localStorage.removeItem('classplay_email'); }
+      sessionStorage.removeItem(key); localStorage.removeItem(key);
+      if(ses) (box.checked ? localStorage : sessionStorage).setItem(key, JSON.stringify(ses));
+    }catch(e){}
+  }
+  box.addEventListener('change', sync);
+  email.addEventListener('change', sync);
+  document.getElementById('signInBtn').addEventListener('click', sync, true);
+})();
+</script><script>
+/* آدرس صفحه‌ی دانش‌آموز، اگر خالی است، همان پوشه‌ی پنل است */
+(function(){
+  var f = document.getElementById('studentBase');
+  if(f && !f.value && location.protocol === 'https:'){
+    f.value = location.origin + location.pathname.replace(/[^\/]*$/, '');
+    f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+})();
+</script></body></html>
